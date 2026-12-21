@@ -1,0 +1,86 @@
+/* =====================================================================
+   Hero — "Human insight. Machine momentum."
+   Ported from kivi-human-machine-vscode (GSAP + Three.js) to plain CSS/JS.
+   Hover the hands (tap on touch): they glide together over 3.2s, the
+   background slowly zooms and a spark glows between the fingertips.
+   Layer order: photo → wash → dust → hands → vignette → copy.
+   ===================================================================== */
+.hero-hm{--hm-d:min(7.1vw,135px);--hm-ease:cubic-bezier(.45,0,.55,1);justify-content:flex-start;height:100svh;min-height:760px;max-height:1150px;background:#061513}
+
+/* background: blurred atmosphere that zooms while connected */
+.hero-hm .hero-image{background:none;overflow:hidden}
+.hm-zoom{position:absolute;inset:-5%;background:url('hm-atmosphere.webp') center 48%/cover no-repeat;filter:blur(13px) saturate(.88);transform:scale(1.045);transition:transform 3.2s var(--hm-ease)}
+.hm-zoom::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,13,13,.77) 0%,rgba(4,16,15,.66) 35%,rgba(3,11,12,.4) 70%,rgba(3,15,14,.78) 100%)}
+.hero-hm.is-on .hm-zoom{transform:scale(1.13);transition-duration:3.8s}
+.hm-wash{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 47% 47% at 48% 73%,rgba(238,161,76,.13),transparent 72%),radial-gradient(ellipse 46% 75% at 5% 68%,rgba(0,189,170,.15),transparent 75%)}
+.hm-dust{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+/* bottom fades into exactly the next section colour (#0b0d0e) so the two sections join seamlessly */
+.hm-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,#0b0d0e 0%,rgba(11,13,14,.92) 7%,rgba(11,13,14,.55) 16%,rgba(11,13,14,0) 32%),radial-gradient(ellipse 85% 75% at 50% 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%)}
+
+/* hands */
+.hm-scene{position:absolute;z-index:2;inset:44% 0 3%;touch-action:pan-y;cursor:crosshair}
+.hm-hand{position:absolute;top:52%;width:60vw;max-width:1160px;min-width:680px;height:auto;transform:translateY(-50%);pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 11px 24px rgba(0,0,0,.35));transition:translate 2.7s var(--hm-ease);will-change:translate}
+.hm-human{left:-19vw;animation:hmHumanIn 1.9s var(--fx-expo) .55s backwards}
+.hm-machine{right:-19vw;animation:hmMachineIn 1.9s var(--fx-expo) .7s backwards}
+.hero-hm.is-on .hm-human{translate:var(--hm-d) 0;transition-duration:3.2s}
+.hero-hm.is-on .hm-machine{translate:calc(-1 * var(--hm-d)) 0;transition-duration:3.2s}
+@keyframes hmHumanIn{from{translate:-16vw 0;opacity:0}}
+@keyframes hmMachineIn{from{translate:16vw 0;opacity:0}}
+html.fx-pre .hm-hand{animation-play-state:paused}
+
+/* the spark between the fingertips */
+.hm-spark{position:absolute;left:50%;top:52%;z-index:1;width:4px;height:4px;border-radius:50%;background:#fff5c7;opacity:.28;transform:translate(-50%,-50%) scale(1);box-shadow:0 0 12px 5px #e7b265,0 0 65px 23px rgba(242,168,65,.32);pointer-events:none;transition:opacity 2.2s ease,transform 2.2s var(--hm-ease);animation:hmPulse 1.7s ease-in-out infinite alternate}
+.hero-hm.is-on .hm-spark{opacity:.93;transform:translate(-50%,-50%) scale(1.5);transition-delay:.5s}
+@keyframes hmPulse{to{filter:brightness(1.5)}}
+
+/* copy: centred above the hands */
+.hero-hm .hero-content{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(124px,17vh,190px);padding-bottom:0;pointer-events:none}
+.hero-hm .hero-content a{pointer-events:auto}
+.hero-hm .overline{font-size:18px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:24px}
+.hero-hm h1{font-size:clamp(48px,5.6vw,90px);line-height:1;letter-spacing:-.062em;max-width:none}
+.hero-hm .hero-bottom{margin:24px auto 0;max-width:610px}
+.hero-hm .hero-bottom>p{margin-inline:auto;color:rgba(244,246,241,.82);font-size:clamp(18px,1.2vw,18px);line-height:1.7;text-wrap:balance}
+.hero-hm .actions{justify-content:center;margin-top:26px}
+.hm-cta{gap:14px;padding-inline:28px;box-shadow:0 0 44px rgba(195,255,53,.22)}
+.hm-cta:hover{box-shadow:0 0 55px rgba(195,255,53,.38)}
+.hero-hm .hero-foot{z-index:4;bottom:24px}
+
+@media(min-width:1700px){.hm-hand{min-width:0}.hm-scene{inset:45% 0 1%}}
+@media(max-height:820px) and (min-width:851px){
+  .hero-hm .hero-content{padding-top:108px}
+  .hero-hm h1{font-size:clamp(44px,5vw,74px)}
+  .hero-hm .hero-bottom{margin-top:14px}
+  .hero-hm .actions{margin-top:18px}
+  .hm-scene{inset:47% 0 1%}
+}
+@media(max-width:850px){
+  .hero-hm{--hm-d:9.5vw;min-height:680px}
+  .hero-hm .hero-content{padding-top:max(100px,16vh)}
+  .hero-hm h1{font-size:clamp(42px,8vw,65px)}
+  .hero-hm .overline{font-size:18px;letter-spacing:.19em;margin-bottom:17px}
+  .hero-hm .hero-bottom>p{font-size:18px;max-width:520px}
+  .hm-scene{inset:50% 0 5%}
+  .hm-hand{width:77vw;min-width:430px}
+  .hm-human{left:-31vw}.hm-machine{right:-31vw}
+}
+@media(max-width:540px){
+  .hero-hm{min-height:660px}
+  .hero-hm h1{font-size:clamp(38px,10vw,53px)}
+  .hero-hm .hero-bottom>p{font-size:18px;max-width:340px}
+  .hm-cta{padding:14px 20px;font-size:18px}
+  .hm-scene{inset:52% 0 7%}
+  .hm-hand{top:50%;width:95vw;min-width:400px}
+  .hm-human{left:-50vw}.hm-machine{right:-50vw}
+  .hero-hm .hero-foot{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hm-hand,.hm-zoom{will-change:auto}
+  .hm-hand{animation:none}
+  .hm-spark{animation:none}
+}
+
+/* 18px minimum text: calmer tracking */
+.hero-hm .overline{letter-spacing:.16em}
+@media(max-width:850px){
+  .hero-hm .overline{letter-spacing:.1em}
+}

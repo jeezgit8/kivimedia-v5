@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const src = fileURLToPath(new URL('../src/', import.meta.url));
+const html = await readFile(join(src, 'index.html'), 'utf8');
+const css = await readFile(join(src, 'styles.css'), 'utf8');
+const js = await readFile(join(src, 'app.js'), 'utf8');
+const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
+const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map(m => m[1]);
+for (const id of anchors) assert.ok(ids.has(id), 'Missing anchor: #' + id);
+const files = new Set([
+  ...[...html.matchAll(/(?:src|href)=["']([^"']+\.(?:css|js|webp|png|jpe?g|svg))["']/gi)].map(m => m[1]),
+  ...[...css.matchAll(/url\(['"]?([^\s'")]+)['"]?\)/g)].map(m => m[1]),
+  ...[...html.matchAll(/url\(['"]?([^\s'")]+)['"]?\)/g)].map(m => m[1])
+].filter(p => !/^https?:|^data:|^#/.test(p)));   // url(#id) is an in-page SVG reference, not a file
+for (const file of files) await access(join(src, file));
+assert.ok(js.includes('IntersectionObserver'), 'Missing scroll reveal observer');
+assert.ok(css.includes('prefers-reduced-motion'), 'Missing reduced motion CSS');
+// House rules: (1) no text smaller than 18px anywhere; (2) CTA buttons stay steady on hover.
+const { readdir } = await import('node:fs/promises');
+const cssFiles = (await readdir(src)).filter(f => f.endsWith('.css'));
+for (const f of cssFiles) {
+  const text = await readFile(join(src, f), 'utf8');
+  for (const [, v] of text.matchAll(/font-size:([^;}]+)/g)) {
+    const first = v.trim().match(/^(?:clamp\()?([\d.]+)px/);
+    assert.ok(!first || +first[1] >= 18, `Font smaller than 18px in ${f}: font-size:${v}`);
+  }
+  for (const [rule] of text.matchAll(/[^{}]*(?:\.button|\.nav-cta|\.hm-cta|\.hb-cta|\[data-magnet\])[^{}]*:hover[^{}]*\{[^}]*\}/g))
+    assert.ok(!/transform|translate|scale|rotate/.test(rule.split('{')[1]), `CTA moves on hover in ${f}: ${rule.trim()}`);
+}
+for (const f of (await readdir(src)).filter(f => f.endsWith('.html')))
+  assert.ok(!(await readFile(join(src, f), 'utf8')).includes('data-magnet'), `Magnetic CTA found in ${f}`);
+for (const f of ['app.js', 'fx.js', 'hero.js', 'sequence.js', 'footer.js', 'results.js', 'execution.js', 'evolution.js', 'process.js', 'solutions.js']) execFileSync(process.execPath, ['--check', join(src, f)], { stdio: 'inherit' });
+console.log('Passed: internal links, local assets, JavaScript syntax, and animation accessibility checks.');

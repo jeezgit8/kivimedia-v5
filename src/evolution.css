@@ -1,0 +1,83 @@
+/* Our evolution: one card that flips from 2015–2016 to today.
+   Base = two static cards plus a "what changed" list (no JS, reduced motion).
+   .ev-on (added by evolution.js) = pinned scene, sliced 3D flip, rolling year, flipping ledger. */
+
+.ev-card{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ev-face{position:relative;isolation:isolate;min-height:450px;display:flex;align-items:flex-end;overflow:hidden;border-radius:16px;background:#282e25;color:#fff}
+.ev-face img{position:absolute;inset:0;height:100%;z-index:-2}
+.ev-face::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0a0c0c 0%,#0a0c0c75 45%,transparent 80%)}
+.ev-era{padding:35px;max-width:540px}
+.ev-label{font-size:18px;font-weight:700;letter-spacing:.13em;color:var(--lime);margin-bottom:14px;text-transform:uppercase}
+.ev-era h3{font-size:clamp(54px,7vw,100px);margin-bottom:16px}
+.ev-desc{font-size:18px;line-height:1.5;color:#e2e5df}
+.ev-slices,.ev-shade,.ev-copy{display:none}
+.ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ev-ledger{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;border-top:1px solid #ccd1c8;padding-top:22px;margin-top:12px}
+.ev-ledger-k{font-size:18px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#55603d}
+.ev-ledger ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 34px}
+.ev-flap{font-size:18px;font-weight:700}
+.ev-flap-in{display:inline-flex;gap:10px;align-items:center}
+.ev-was{color:#7b8378;text-decoration:line-through;text-decoration-thickness:1px}
+.ev-is::before{content:'→ ';color:#7ba50e}
+
+/* ---------- pinned flip scene ---------- */
+.ev-on .ev-scene{position:relative;height:340svh;margin-top:-20px}
+.ev-on .ev-stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:92px;padding-bottom:3svh}
+.ev-on .ev-card{display:block;position:relative;width:100%;height:100%;max-height:780px;transform-origin:50% 60%}
+.ev-on .ev-face{position:absolute;inset:0;min-height:0;background:none;opacity:0;pointer-events:none}
+
+.ev-on .ev-slices{display:block;position:absolute;inset:0;border-radius:22px;background:#0b0d0e;perspective:2000px;perspective-origin:50% 45%}
+.ev-slice{position:absolute;top:0;bottom:0;left:calc(var(--i) * var(--sw));width:calc(var(--sw) + 1px);transform-style:preserve-3d;will-change:transform}
+.ev-slice b{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background-repeat:no-repeat;background-color:#1d221c}
+.ev-sf{background-image:url('balloons.webp');background-size:var(--w0) var(--h0);background-position:calc(var(--x0) - var(--i) * var(--sw)) var(--y0)}
+.ev-sb{background-image:url('event.webp');background-size:var(--w1) var(--h1);background-position:calc(var(--x1) - var(--i) * var(--sw)) var(--y1);transform:rotateY(180deg)}
+.ev-slice b::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#050607;opacity:var(--d,0)}
+.ev-slice:first-child b{border-radius:22px 0 0 22px}
+.ev-slice:last-child b{border-radius:0 22px 22px 0}
+
+.ev-on .ev-shade{display:block;position:absolute;inset:0;border-radius:22px;pointer-events:none;background:linear-gradient(0deg,rgba(8,10,10,.94) 0%,rgba(8,10,10,.5) 36%,transparent 64%),linear-gradient(90deg,rgba(8,10,10,.4),transparent 55%)}
+
+/* copy layer (built by JS from the two eras, hidden from screen readers) */
+.ev-on .ev-copy{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:clamp(24px,4vw,56px);right:44%;bottom:clamp(24px,4vw,52px);color:#fff;pointer-events:none}
+.ev-stack{display:grid}
+.ev-stack>*{grid-area:1/1;transition:opacity .45s,translate .6s var(--ease)}
+.ev-stack>:nth-child(2){opacity:0;translate:0 18px}
+.ev-now .ev-stack>:first-child{opacity:0;translate:0 -18px}
+.ev-now .ev-stack>:nth-child(2){opacity:1;translate:0 0}
+.ev-copy .ev-label{margin:0}
+.ev-copy .ev-desc{font-size:clamp(18px,1.4vw,20px);max-width:520px}
+.ev-year{display:block;font-family:var(--display);font-size:clamp(88px,11.5vw,190px);line-height:.92;text-transform:uppercase;letter-spacing:.004em;color:#fff;margin:8px 0 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-now .ev-year{color:var(--lime)}
+.ev-year.is-roll{animation:evRoll .42s var(--ease)}
+@keyframes evRoll{from{opacity:.15;transform:translateY(24%);filter:blur(5px)}}
+
+/* ledger: a split-flap board on the card */
+.ev-on .ev-ledger{position:absolute;top:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);width:min(390px,38%);display:block;margin:0;padding:20px 24px 12px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(11,13,14,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
+.ev-on .ev-ledger-k{color:var(--lime);margin-bottom:8px}
+.ev-on .ev-ledger ul{display:block}
+.ev-on .ev-flap{perspective:500px;height:1.2em;padding-block:10px;border-top:1px solid rgba(255,255,255,.12);font-family:var(--display);font-size:clamp(26px,2.4vw,36px);font-weight:400;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.ev-on .ev-flap-in{display:block;position:relative;height:100%;transform-style:preserve-3d;transform:rotateX(var(--f,0deg))}
+.ev-on .ev-was,.ev-on .ev-is{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;white-space:nowrap;text-decoration:none}
+.ev-on .ev-was{color:#c9cfc6}
+.ev-on .ev-is{color:var(--lime);transform:rotateX(180deg)}
+.ev-on .ev-is::before{content:none}
+
+@media(max-width:760px){
+  .ev-card{grid-template-columns:1fr}
+  .ev-face{min-height:360px}
+  .ev-era{padding:24px}
+  .ev-ledger ul{flex-direction:column}
+  .ev-on .ev-scene{height:300svh}
+  .ev-on .ev-stage{padding-top:84px;padding-bottom:2svh}
+  .ev-on .ev-ledger{left:14px;right:14px;top:14px;width:auto;padding:14px 16px 6px}
+  .ev-on .ev-flap{font-size:24px;padding-block:7px}
+  .ev-on .ev-copy{left:20px;right:20px;bottom:22px}
+  .ev-year{font-size:clamp(64px,20vw,96px);margin:4px 0 10px}
+  .ev-slice:first-child b{border-radius:16px 0 0 16px}
+  .ev-slice:last-child b{border-radius:0 16px 16px 0}
+  .ev-on .ev-shade{border-radius:16px}
+}
+@media(max-height:620px) and (min-width:761px){
+  .ev-on .ev-ledger{display:none}
+}

@@ -1,0 +1,59 @@
+/* Kivi Media V4 — footer: giant display type + curtain reveal. Pairs with footer.js.
+   Display type (Anton) is set up in type.css. */
+
+/* the page sits above the footer, so scrolling past it uncovers the footer underneath */
+body{background-color:var(--bg)}
+main{position:relative;z-index:1;background-color:inherit}
+.footer{position:relative;z-index:0;background:var(--lime);color:var(--bg);border-top:0;padding:0;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.ft-inner{padding-inline:clamp(18px,2vw,32px);flex:1;display:flex;flex-direction:column}
+.ft-grid{flex:1}
+
+/* giant headline, fitted edge to edge by footer.js (vw size is the no-JS fallback) */
+.ft-big{display:block;color:var(--bg);text-decoration:none;padding-top:clamp(18px,2.4vw,36px);transition:color .3s}
+.ft-big:hover{color:#2c3a06}
+.ft-big:focus-visible{outline:3px solid var(--bg);outline-offset:6px}
+.ft-big-t{display:inline-block;font-family:"Anton","Arial Narrow","Arial Black",Impact,sans-serif;font-weight:400;font-size:24.5vw;line-height:.86;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;padding-bottom:.04em}
+.ft-l{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.06em;margin-top:-.06em}
+.ft-li{display:inline-block}
+.ft-sp{display:inline-block;width:.18em}
+
+/* ruled grid */
+.ft-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-top:1px solid rgba(11,13,14,.28);margin-top:clamp(14px,2vw,26px)}
+.ft-col{padding:clamp(26px,3vw,44px) clamp(0px,2vw,32px) clamp(30px,3.4vw,52px)}
+.ft-col:first-child{padding-left:0}
+.ft-col+.ft-col{border-left:1px solid rgba(11,13,14,.28)}
+.ft-label{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-size:clamp(24px,2.2vw,32px);line-height:1.05;text-transform:uppercase;letter-spacing:.005em;margin-bottom:16px}
+.ft-col p{font-size:18px;line-height:1.55;color:#26300c;max-width:440px}
+.ft-lead .button{margin-top:26px}
+.ft-nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ft-nav a{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-size:clamp(40px,4.4vw,68px);line-height:1.02;text-transform:uppercase;color:var(--bg);transition:color .25s}
+.ft-nav a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.09em}
+.ft-meta .text-link{color:var(--bg);margin:0 0 22px}
+.ft-meta .text-link:hover{color:#3d4d0c}
+
+/* bottom bar */
+.ft-bar{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;border-top:1px solid rgba(11,13,14,.28);padding-block:22px 26px}
+.ft-mark{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-size:36px;line-height:1;text-transform:uppercase;color:var(--bg);margin-right:auto}
+.ft-bar span{font-size:18px;color:#2f3a10}
+.ft-bar span:last-child{flex-basis:100%;line-height:1.5}
+
+@media (max-width:900px){
+  .ft-grid{grid-template-columns:1fr}
+  .ft-col{padding-inline:0}
+  .ft-col+.ft-col{border-left:0;border-top:1px solid rgba(11,13,14,.28)}
+  .ft-nav a{font-size:clamp(40px,12vw,58px)}
+  .ft-mark{flex-basis:100%}
+}
+
+/* motion: letters of the headline rise once the footer is uncovered (JS adds .ft-on, then .ft-in) */
+.ft-on .ft-li{transform:translate3d(0,105%,0);transition:transform 1.1s var(--ease) calc(var(--i)*55ms)}
+.ft-on.ft-in .ft-li{transform:none}
+.footer.ft-on{will-change:transform}
+
+/* the fixed header steps aside over the footer (no CTA hover motion involved) */
+.header{transition:background .3s,transform .5s var(--ease)}
+.header.ft-away{transform:translateY(-100%)}
+.header.ft-away:focus-within{transform:none}
+.footer .dark-button{background:var(--bg);color:var(--lime)}
+.footer .dark-button:hover{background:#1f2620;color:#f3f4ef}
+.footer ::selection{background:var(--bg);color:var(--lime)}

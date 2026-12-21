@@ -1,0 +1,98 @@
+/* =====================================================================
+   Kivi Media V4 — transition layer (fx.css + fx.js)
+   Inspired by the Kivi redesign preview: shutter preloader, masked type,
+   decode labels, clip-path reveals and section panel transitions.
+   No libraries. Everything is off with prefers-reduced-motion.
+   ===================================================================== */
+:root{--fx-expo:cubic-bezier(.16,1,.3,1);--fx-io:cubic-bezier(.87,0,.13,1);--fx-wipe:cubic-bezier(.77,0,.18,1)}
+.fx-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- 1 · preloader (shown only while html.fx-pre) ---------- */
+html.fx-pre{overflow:hidden}
+.fx-loader{display:none}
+html.fx-pre .fx-loader,.fx-loader.is-lifting{display:block;position:fixed;inset:0;z-index:1000;color:var(--text)}
+.fx-loader.is-lifting{pointer-events:none}
+.fx-panels{position:absolute;inset:0;display:flex}
+.fx-panels i{flex:1 0 20%;margin-right:-1px;background:var(--bg);transform:translate3d(0,0,0);transition:transform 1.15s var(--fx-io) calc(var(--d)*70ms);will-change:transform}
+.fx-loader.is-lifting .fx-panels i{transform:translate3d(0,-101%,0)}
+.fx-pre-ui{position:absolute;inset:0;padding:clamp(20px,3vw,44px) var(--pad)}
+.fx-pre-top{display:flex;justify-content:space-between;gap:20px;font-size:18px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fx-pre-top span:first-child{color:var(--lime)}
+.fx-pre-title{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);display:flex;justify-content:center;gap:.22em;font-size:clamp(64px,14vw,240px);font-weight:700;line-height:.84;letter-spacing:-.075em;text-transform:uppercase;white-space:nowrap}
+.fx-pre-title .fx-pw{display:inline-flex}
+.fx-pre-title .fx-pw:last-child{color:var(--lime)}
+.fx-pm,.fx-pre-count{display:inline-block;overflow:hidden;padding:.06em .01em .08em;margin:-.06em 0 -.08em}
+.fx-pl,.fx-pn{display:inline-block;transform:translate3d(0,115%,0) rotate(6deg);transform-origin:0 100%;animation:fxPreIn 1.25s var(--fx-expo) calc(.08s + var(--i)*55ms) forwards}
+.fx-pre-count{position:absolute;right:var(--pad);bottom:clamp(26px,3.4vw,52px);font-size:clamp(72px,10vw,170px);font-weight:600;line-height:.8;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.fx-pn{--i:4}
+.fx-skip{position:absolute;left:var(--pad);bottom:clamp(26px,3.4vw,52px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font-size:18px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.fx-skip:hover{color:var(--lime)}
+.fx-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(195,255,53,.14)}
+.fx-bar i{display:block;height:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.fx-pre-top,.fx-skip,.fx-bar{transition:opacity .45s ease}
+.fx-loader.is-out .fx-pl,.fx-loader.is-out .fx-pn{animation:fxPreOut .7s cubic-bezier(.7,0,.84,0) calc(var(--i)*28ms) both}
+.fx-loader.is-out .fx-pre-top,.fx-loader.is-out .fx-skip,.fx-loader.is-out .fx-bar{opacity:0}
+@keyframes fxPreIn{to{transform:translate3d(0,0,0) rotate(0)}}
+@keyframes fxPreOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-115%,0)}}
+@media(max-width:760px){
+  .fx-pre-top span:nth-child(2){display:none}
+  .fx-pre-title{flex-direction:column;align-items:flex-start;left:var(--pad);top:40%;font-size:25vw;line-height:.86;gap:0}
+  .fx-pre-count{font-size:24vw}
+}
+/* the hero waits underneath the shutters */
+html.fx-pre .hero .line>span,html.fx-pre .intro-el,html.fx-pre .hero-image{animation-play-state:paused}
+
+/* ---------- 2 · hero entrance ---------- */
+.hero .line>span{animation:fxLineIn 1.45s var(--fx-expo) both;animation-delay:calc(var(--i,0)*.11s + .15s);transform-origin:0 100%}
+.hero-image{animation:fxHeroImg 2.2s var(--fx-wipe) both}
+.hero .intro-el{animation:fadeEntrance .9s var(--fx-expo) .75s both}
+.hero .hero-bottom.intro-el{animation-delay:.95s}
+@keyframes fxLineIn{from{transform:translate3d(0,112%,0) rotate(5deg)}to{transform:translate3d(0,0,0) rotate(0)}}
+@keyframes fxHeroImg{from{clip-path:inset(100% 0 0 0);scale:1.14}to{clip-path:inset(0 0 0 0);scale:1}}
+.hero-content{will-change:transform,opacity}
+
+/* ---------- 3 · section panel transitions (driven by fx.js) ---------- */
+.fx-panel{will-change:clip-path}
+
+/* ---------- 4 · reveals: longer, softer, staggered ---------- */
+.motion-enabled .reveal{transition:opacity .9s var(--fx-expo),transform 1.1s var(--fx-expo)}
+.motion-enabled .reveal:not(.in-view){opacity:0;transform:translate3d(0,46px,0) scale(.975)}
+
+/* masked word rise for headings and the testimonial quote */
+.fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .02em .13em;margin:-.05em -.02em -.13em}
+.fx-wi{display:inline-block;transform-origin:0 100%}
+.motion-enabled .fx-wi{transition:transform 1.15s var(--fx-expo) calc(var(--wi)*38ms + 80ms)}
+.motion-enabled .reveal:not(.in-view) .fx-wi{transform:translate3d(0,112%,0) rotate(4deg)}
+/* split headings carry their own motion, so their container only fades */
+.motion-enabled .reveal.fx-has-split:not(.in-view){transform:none}
+
+/* decode labels */
+.fx-dec .g{color:var(--text);opacity:.55}
+.light .fx-dec .g{color:var(--ink)}
+
+/* image reveals */
+
+
+/* ---------- 7 · scroll-lit text (characters light up as you read down) ---------- */
+.fx-lit-w{display:inline-block;white-space:nowrap}
+.fx-lit-c{opacity:.2;transition:opacity .12s linear}
+
+/* ---------- 5 · product filter morph (View Transitions API) ---------- */
+.product-grid.fx-vt .product-card{animation:none}
+.solutions-bottom{view-transition-name:fx-sol-bottom}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--fx-expo)}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-new(*):only-child{animation:fxVtIn .45s var(--fx-expo) .08s both}
+::view-transition-old(*):only-child{animation:fxVtOut .22s ease both}
+@keyframes fxVtIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes fxVtOut{to{opacity:0;transform:scale(.94)}}
+
+@media(prefers-reduced-motion:reduce){
+  .fx-loader{display:none!important}
+  html.fx-pre{overflow:auto}
+  .hero-image{clip-path:none!important;scale:none!important}
+  .fx-wi{transform:none!important}
+
+  .fx-panel{clip-path:none!important}
+  .fx-lit-c{opacity:1!important}
+}
