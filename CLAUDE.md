@@ -4,6 +4,8 @@ One-page marketing site in plain HTML, CSS and JavaScript. No framework, no runt
 
 **Read [SPEC.md](SPEC.md) before changing anything.** It is the full build brief: colors, fonts, section order, motion system, components and file map. Every value in it matches `src/`. If you change the site, update SPEC.md in the same change so the two stay in step.
 
+**Read [BRAND.md](BRAND.md) before touching any color or font.** The site has two switchable versions, proposed (default) and original. Original-brand changes go only in `src/brand.css`, scoped to `html[data-brand="original"]`.
+
 ## House rules (never break these)
 
 1. **No text smaller than 18px, anywhere.** This applies to every `font-size` in every stylesheet, including the minimum value inside `clamp()`.

@@ -33,6 +33,17 @@ Use this file as the brief when changing or rebuilding the site: every value bel
 - **Fluid type:** headings use `clamp()`, with sizes in `type.css`. For example, section h2 is `clamp(52px, 5.4vw, 88px)`, the hero h1 is `clamp(56px, 7.2vw, 124px)` and "The new reality" is `clamp(56px, 8.6vw, 150px)`.
 - **Breakpoints:** 1060px (tablet), 760px (phone) and 380px (small phone). Desktop-first `max-width` queries.
 
+## Color study switch (`brand.css` + `brand.js`)
+
+A temporary client-review tool with two versions of the same page. **[BRAND.md](BRAND.md) is the style guide for both**; read it before changing any color or font.
+
+- **Proposed color** (default): everything described in this file. No attribute is set.
+- **Original Kivi Media brand color:** `html[data-brand="original"]`. Colors and fonts from kivimedia.co over the same layout, copy and motion. Every override is scoped to that attribute in `brand.css`, loaded last.
+- **Switch:** fixed at the bottom right, one button per version. Phones show "Original" and "Proposed". It shrinks to two swatches only while it would cover a button, the Results headline, a step description or the footer note.
+- **State:** `?brand=original` or `?brand=proposed` in the link wins, then `sessionStorage` key `kmV4Brand`, then proposed. An inline `<head>` script applies it before first paint.
+- **On switching:** fonts load first (1.5s at most), the reader keeps their place, then `km-brand` (section colors in `fx.js`) and `resize` events re-measure the scenes.
+- **To remove it later:** delete `brand.css`, `brand.js`, the switch markup, the inline script and the two fonts, and drop `brand.js` from `check.mjs`.
+
 ## Section order
 
 Sections alternate dark and light; the transition layer relies on that rhythm.
@@ -246,6 +257,9 @@ src/footer.css   footer: giant fitted headline, ruled grid, curtain reveal
 src/footer.js    footer: headline fit, parallax reveal, letter rise, header hide
 src/type.css     display type: Anton titles site-wide, sizes, mask padding
 src/anton-latin.woff2  Anton display font (all titles)
+src/brand.css    color study: original brand layer + the switch
+src/brand.js     color study: switch behaviour
+src/ubuntu-bold-latin.woff2, src/open-sans-latin.woff2  original brand fonts (load only in that version)
 src/hm-*.webp    hero images (human hand, machine hand, atmosphere)
 scripts/         dev server, build (copies src → dist), source check
 ```

@@ -33,5 +33,5 @@ for (const f of cssFiles) {
 }
 for (const f of (await readdir(src)).filter(f => f.endsWith('.html')))
   assert.ok(!(await readFile(join(src, f), 'utf8')).includes('data-magnet'), `Magnetic CTA found in ${f}`);
-for (const f of ['app.js', 'fx.js', 'hero.js', 'sequence.js', 'footer.js', 'results.js', 'execution.js', 'evolution.js', 'process.js', 'solutions.js']) execFileSync(process.execPath, ['--check', join(src, f)], { stdio: 'inherit' });
+for (const f of ['app.js', 'fx.js', 'hero.js', 'sequence.js', 'footer.js', 'results.js', 'execution.js', 'evolution.js', 'process.js', 'solutions.js', 'brand.js']) execFileSync(process.execPath, ['--check', join(src, f)], { stdio: 'inherit' });
 console.log('Passed: internal links, local assets, JavaScript syntax, and animation accessibility checks.');

@@ -139,8 +139,9 @@
     const prev = sections[i - 1], a = bgOf(prev), b = bgOf(s);
     if (Math.abs(lum(a) - lum(b)) < .3) return;                     // only where dark ↔ light changes
     s.classList.add("fx-panel");
-    panels.push({ el: s, prevBg: a, wipe: s.id === "contact", last: "" });
+    panels.push({ el: s, prev, prevBg: a, wipe: s.id === "contact", last: "" });
   });
+  addEventListener("km-brand", () => panels.forEach(p => { p.prevBg = bgOf(p.prev); }));   // color study switch (brand.js)
   /* scroll-lit text: characters (grouped in words, so lines still wrap) light up with scroll */
   const lits = [...document.querySelectorAll("[data-lit]")].map(el => {
     const text = el.textContent.trim(), chars = [];

@@ -1,0 +1,165 @@
+/* =====================================================================
+   Kivi Media V4 — color study: "Original Kivi Media brand color".
+   Loaded last. Everything here is scoped to html[data-brand="original"],
+   except the switch itself, so the proposed look is never affected.
+   Rules and sources: BRAND.md. To tweak the original palette, edit the
+   tokens in the first block; nothing below it should need a new hex.
+   ===================================================================== */
+@font-face{font-family:"Kivi Title";src:url("ubuntu-bold-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;size-adjust:78%}   /* Ubuntu Bold; wider than Anton, so it is scaled to fit the same layout */
+@font-face{font-family:"Kivi Button";src:url("ubuntu-bold-latin.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Kivi Body";src:url("open-sans-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+html[data-brand="original"]{
+  /* from kivimedia.co: stylesheet (teal, grey, text) and logo (yellow, turquoise) */
+  --km-teal:#237e8a;               /* cards and highlight fills */
+  --km-turquoise:#50cdd9;          /* highlight TEXT on dark */
+  --km-yellow:#f7c539;             /* every CTA, and only CTAs */
+  --km-grey:#f5f5f5;
+  --km-text:#333333;
+  /* ours: the dark base, and shades that keep text readable */
+  --km-black:#121419;
+  --km-black-rgb:18,20,25;         /* same color, for photo overlays */
+  --km-black-soft:#1c1f27;
+  --km-teal-dark:#1b6570;
+  --km-yellow-light:#ffd968;
+  --km-mist:#c3c8cf;
+  --km-rule:#cfd3d8;
+
+  /* site roles */
+  --bg:var(--km-black);
+  --surface:var(--km-black-soft);
+  --text:#fff;
+  --muted:var(--km-mist);
+  --lime:var(--km-turquoise);      /* accent text on dark; accent fills use teal, below */
+  --light:var(--km-grey);
+  --ink:var(--km-text);
+  --line:rgba(255,255,255,.14);
+  --display:"Kivi Title",Ubuntu,Helvetica,Arial,sans-serif;
+  font-family:"Kivi Body","Open Sans",Helvetica,Arial,sans-serif;
+}
+
+/* ---------- type: Ubuntu Bold in sentence case, as on kivimedia.co ---------- */
+html[data-brand="original"] :is(h1,h2,h3){font-weight:700!important;text-transform:none}
+html[data-brand="original"] :is(h1,h2){line-height:1!important}
+html[data-brand="original"] .hero-hm h1{line-height:.92!important}
+html[data-brand="original"] :is(.ft-big-t,.ft-nav a,.ft-mark){font-family:var(--display);font-weight:700;text-transform:none}
+html[data-brand="original"] .ft-label{font-family:"Kivi Button",Ubuntu,Helvetica,Arial,sans-serif;font-weight:700;text-transform:none}   /* 18px here, so it must not use the scaled title font */
+html[data-brand="original"] .wordmark{letter-spacing:-.01em}
+html[data-brand="original"] :is(.ev-year,.rs-num,.pr-n,.ex-metric strong,.rs-bar p,.ev-on .ev-flap){font-weight:700;text-transform:none}
+html[data-brand="original"] .button{font-family:"Kivi Button",Ubuntu,Helvetica,Arial,sans-serif;letter-spacing:.03em}
+
+/* ---------- CTAs: always yellow with near-black text ---------- */
+html[data-brand="original"] .button,
+html[data-brand="original"] .footer .dark-button{background:var(--km-yellow);color:var(--km-black)}
+html[data-brand="original"] .button:hover,
+html[data-brand="original"] .footer .dark-button:hover{background:var(--km-yellow-light);color:var(--km-black)}
+html[data-brand="original"] .hm-cta{box-shadow:0 0 44px rgba(247,197,57,.22)}
+html[data-brand="original"] .hm-cta:hover{box-shadow:0 0 55px rgba(247,197,57,.4)}
+
+/* ---------- highlight fills: teal with white ---------- */
+html[data-brand="original"] :is(.skip,.filter.active,.rs-pill,.cx-check,.rs-bar-ic){background:var(--km-teal);color:#fff}
+html[data-brand="original"] .filter.active{border-color:var(--km-teal)}
+html[data-brand="original"] :is(.button,a,button,summary):focus-visible{outline-color:var(--km-turquoise)}
+html[data-brand="original"] :is(.light,.footer) :is(.button,a,button,summary):focus-visible{outline-color:var(--km-black)}
+
+/* ---------- light sections: teal accents ---------- */
+html[data-brand="original"] .light .overline,
+html[data-brand="original"] .eyebrow-small,
+html[data-brand="original"] .ev-ledger-k{color:var(--km-teal-dark)}
+html[data-brand="original"] .light :is(.lede,.section-top>p),
+html[data-brand="original"] :is(.rs-row p,.pr-body p,.faq-items details p){color:#505050}
+html[data-brand="original"] .light :is(.section-top,.faq-grid,.pr-head,.rs-row) em{color:var(--km-teal)}
+html[data-brand="original"] .text-link:hover{color:var(--km-turquoise)}
+html[data-brand="original"] .light .text-link:hover{color:var(--km-teal-dark)}
+html[data-brand="original"] :is(.rs-split,.rs-row+.rs-row,.faq-items,.faq-items details,.ev-ledger){border-color:var(--km-rule)}
+html[data-brand="original"] .rs-rows{border-color:var(--km-rule)}
+html[data-brand="original"] .faq-items summary::after{border-color:var(--km-teal);color:var(--km-teal-dark)}
+html[data-brand="original"] .faq-items details[open] summary::after{background:var(--km-teal-dark);border-color:var(--km-teal-dark);color:#fff}
+
+/* ---------- header ---------- */
+html[data-brand="original"] .header.scrolled{background:rgba(var(--km-black-rgb),.96)}
+@media(max-width:760px){html[data-brand="original"] .nav-wrap nav{background:var(--km-black-soft);border-color:var(--km-turquoise)}html[data-brand="original"] .nav-wrap nav a{border-color:var(--line)}}
+
+/* ---------- hero + final CTA: near-black grade over the same photo ---------- */
+html[data-brand="original"] .hero-hm{background:var(--km-black-soft)}
+html[data-brand="original"] .hm-zoom::after{background:linear-gradient(180deg,rgba(var(--km-black-rgb),.86) 0%,rgba(var(--km-black-rgb),.74) 35%,rgba(var(--km-black-rgb),.45) 70%,rgba(var(--km-black-rgb),.8) 100%)}
+html[data-brand="original"] .hm-vignette{background:linear-gradient(0deg,#121419 0%,rgba(18,20,25,.92) 7%,rgba(18,20,25,.55) 16%,rgba(18,20,25,0) 32%),radial-gradient(ellipse 85% 75% at 50% 40%,transparent 60%,rgba(var(--km-black-rgb),.4) 100%)}
+html[data-brand="original"] .final::after{background:linear-gradient(0deg,var(--km-black),transparent 28%,transparent 78%,var(--km-black)),rgba(var(--km-black-rgb),.35)}
+html[data-brand="original"] .fx-bar{background:rgba(80,205,217,.16)}
+
+/* ---------- photo scenes: overlays use the near-black base ---------- */
+html[data-brand="original"] .cx-media::after{background:linear-gradient(180deg,rgba(var(--km-black-rgb),.96) 0%,rgba(var(--km-black-rgb),.6) 14%,rgba(var(--km-black-rgb),.18) 30%,transparent 42%),linear-gradient(0deg,rgba(var(--km-black-rgb),.95) 0%,rgba(var(--km-black-rgb),.66) 32%,transparent 66%),linear-gradient(90deg,rgba(var(--km-black-rgb),.55),transparent 60%)}
+html[data-brand="original"] :is(.rs-card,.ev-face,.ev-on .ev-slices,.so-on .so-media){background-color:var(--km-black-soft)}
+html[data-brand="original"] #change:not(.cx-on) .cx-step{background-color:var(--km-black-soft)}   /* pinned steps must stay transparent: they are stacked */
+html[data-brand="original"] .rs-media::after{background:linear-gradient(180deg,rgba(var(--km-black-rgb),.86) 0%,rgba(var(--km-black-rgb),.56) 40%,rgba(var(--km-black-rgb),.64) 66%,rgba(var(--km-black-rgb),.96) 100%),linear-gradient(90deg,rgba(var(--km-black-rgb),.7),rgba(var(--km-black-rgb),.1) 65%)}
+html[data-brand="original"] .ev-face::after{background:linear-gradient(0deg,rgb(var(--km-black-rgb)) 0%,rgba(var(--km-black-rgb),.5) 45%,transparent 80%)}
+html[data-brand="original"] .ev-on .ev-shade{background:linear-gradient(0deg,rgba(var(--km-black-rgb),.95) 0%,rgba(var(--km-black-rgb),.55) 36%,transparent 64%),linear-gradient(90deg,rgba(var(--km-black-rgb),.45),transparent 55%)}
+html[data-brand="original"] .ev-on .ev-ledger{background:rgba(27,101,112,.9);border-color:rgba(255,255,255,.18)}
+html[data-brand="original"] :is(.ev-on .ev-ledger-k,.ev-on .ev-was,.ev-on .ev-is){color:#fff}
+html[data-brand="original"] .so-shade{background:linear-gradient(0deg,rgba(var(--km-black-rgb),.95) 0%,rgba(var(--km-black-rgb),.64) 45%,rgba(var(--km-black-rgb),.5) 100%)}
+html[data-brand="original"] .cx-chip{background:rgba(27,101,112,.88);color:#fff}
+html[data-brand="original"] .cx-chip .cx-s{color:#fff}
+html[data-brand="original"] .cx-rail button{background:rgba(var(--km-black-rgb),.62)}
+html[data-brand="original"] .cx-rail button::before{background:rgba(80,205,217,.2)}
+html[data-brand="original"] .cx-rail button[aria-current="step"]{border-color:var(--km-turquoise)}
+html[data-brand="original"] .cx-dot{box-shadow:0 0 0 4px rgba(80,205,217,.22)}
+html[data-brand="original"] .results .rs-count .overline{color:var(--km-turquoise)}
+html[data-brand="original"] .rs-curve{filter:drop-shadow(0 0 10px rgba(255,255,255,.55)) drop-shadow(0 0 28px rgba(80,205,217,.45))}
+html[data-brand="original"] .rs-bar{background:var(--km-black)}
+html[data-brand="original"] .rs-on .rs-bar{background:rgba(var(--km-black-rgb),.82)}
+
+/* ---------- execution ---------- */
+html[data-brand="original"] .ex-smear{background:linear-gradient(90deg,transparent,rgba(35,126,138,.35) 18%,rgba(35,126,138,.6) 50%,rgba(35,126,138,.3) 82%,transparent)}
+html[data-brand="original"] .ex-dot{background:var(--km-teal);box-shadow:0 0 24px rgba(35,126,138,.6)}
+html[data-brand="original"] .ex-step p{color:var(--km-mist)}
+html[data-brand="original"] .repo-art{background:var(--km-black-soft);border-color:rgba(80,205,217,.4)}
+html[data-brand="original"] :is(.repo-header,.repo-foot){color:var(--km-mist)}
+html[data-brand="original"] .dot{background:var(--km-turquoise)}
+html[data-brand="original"] .repo-grid i{background:#2b303b}
+html[data-brand="original"] .repo-grid i:nth-child(5n){background:var(--km-turquoise)}
+html[data-brand="original"] .repo-grid i:nth-child(7n){background:var(--km-teal)}
+html[data-brand="original"] .repo-grid i:nth-child(11n){background:var(--km-teal-dark)}
+html[data-brand="original"] .repo-grid i:nth-child(17n){background:#a5e6ec}
+
+/* ---------- process cards: white and teal alternate ---------- */
+html[data-brand="original"] .pr-card{border-color:var(--km-rule)}
+html[data-brand="original"] .pr-card:is(:nth-of-type(even),:last-of-type){background:var(--km-teal);border-color:var(--km-teal);color:#fff}
+html[data-brand="original"] .pr-card:is(:nth-of-type(even),:last-of-type) p{color:#fff}
+html[data-brand="original"] .pr-card:is(:nth-of-type(even),:last-of-type) .pr-n{-webkit-text-stroke-color:#fff}
+html[data-brand="original"] .pr-card::before{box-shadow:inset 0 0 0 3px var(--km-teal)}
+html[data-brand="original"] .pr-card:is(:nth-of-type(even),:last-of-type)::before{box-shadow:inset 0 0 0 3px #fff}
+html[data-brand="original"] .pr-card::after{background:var(--km-black)}
+
+/* ---------- footer: teal with white ---------- */
+html[data-brand="original"] .footer{background:var(--km-teal);color:#fff}
+html[data-brand="original"] .footer :is(.ft-big,.ft-nav a,.ft-meta .text-link,.ft-mark,.ft-col p,.ft-bar span){color:#fff}
+html[data-brand="original"] .footer .ft-big:hover{color:var(--km-black)}
+html[data-brand="original"] .footer .ft-meta .text-link:hover{color:#fff;border-bottom-color:transparent}
+html[data-brand="original"] .ft-big:focus-visible{outline-color:#fff}
+html[data-brand="original"] .ft-big-t{line-height:1.05}
+html[data-brand="original"] :is(.ft-grid,.ft-bar,.ft-col+.ft-col){border-color:rgba(255,255,255,.4)}
+html[data-brand="original"] .footer ::selection{background:var(--km-black);color:#fff}
+
+/* =====================================================================
+   The switch (bottom right). Looks the same in both versions on purpose.
+   ===================================================================== */
+.brand-switch{position:fixed;z-index:900;right:20px;bottom:20px;display:flex;gap:4px;padding:5px;border-radius:999px;background:#111;border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Arial,Helvetica,sans-serif}
+.brand-switch[hidden]{display:none}
+.brand-switch button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:18px;font-weight:700;line-height:1.1;letter-spacing:0;cursor:pointer;transition:background .2s,color .2s}
+.brand-switch button:hover{background:#333}
+.brand-switch button[aria-pressed="true"]{background:#fff;color:#111}
+html .brand-switch button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bs-sw{flex:none;width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.7)}
+.bs-original{background:linear-gradient(90deg,#121419 33%,#237e8a 33% 66%,#f7c539 66%)}
+.bs-proposed{background:linear-gradient(90deg,#0b0d0e 50%,#c3ff35 50%)}
+.bs-short{display:none}
+/* brand.js adds .is-compact only while the full switch would cover a button or headline */
+.brand-switch.is-compact button{padding:0 13px}
+.brand-switch.is-compact .bs-long,.brand-switch.is-compact .bs-short{display:none}
+@media(max-width:760px){
+  .brand-switch{right:12px;bottom:12px}
+  .brand-switch button{padding:0 14px}
+  .bs-long{display:none}.bs-short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){.brand-switch button{transition:none}}
+@media print{.brand-switch{display:none}}
