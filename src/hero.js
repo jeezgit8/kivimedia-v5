@@ -52,7 +52,7 @@
       }
     }
     size();
-    addEventListener("resize", size, { passive: true });
+    kmResize(size);
     if (reduced) { draw(0); return; }                                  // one still frame
     let visible = true, last = 0;
     if ("IntersectionObserver" in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: .01 }).observe(host);

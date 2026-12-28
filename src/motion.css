@@ -1,0 +1,25 @@
+/* Kivi Media V4 — phone-proof pinned scenes. Pairs with motion.js.
+   Phone browsers hide their address bar while you scroll. Full-screen photo scenes are therefore as tall as
+   the screen WITHOUT the bar (100lvh), so no strip shows under them, and anything anchored to the bottom is
+   lifted by the height of the bar (--km-bar), so it is never hidden behind it. */
+@supports (height:100lvh){
+  @media (pointer:coarse){
+    :root{--km-bar:calc(100lvh - 100svh)}
+    .cx-on .cx-stage,.rs-on .rs-stage,.so-on .so-stage{height:100lvh}
+    .so-on .so-stage{padding-bottom:var(--km-bar)}
+    .cx-on .cx-text,.cx-on .cx-rail,.cx-on .cx-dashes,.results.rs-on .rs-title,.rs-on .rs-bar,.so-on .so-over{margin-bottom:var(--km-bar)}
+  }
+  @media (pointer:coarse) and (max-width:900px){.cx-on .cx-rail{margin-bottom:0}}
+}
+
+/* narrow phones: keep the Results button on one line */
+@media (max-width:400px){.rs-bar .button{padding-inline:12px;letter-spacing:0}}
+
+/* short phones (iPhone SE size): one floating chip per step, and a smaller Results headline so it clears the note.
+   device-height on purpose: unlike height, it doesn't change when the address bar hides, so nothing jumps mid-scroll. */
+@media (max-width:900px) and (max-device-height:700px){
+  .cx-step .cx-chip[style*="--c:1"]{display:none}
+  .results.rs-on .rs-count .overline{display:none}
+  .results.rs-on .rs-title{font-size:40px;bottom:20px}
+  .rs-on .is-bar .rs-note{opacity:0}
+}

@@ -33,9 +33,11 @@ main{position:relative;z-index:1;background-color:inherit}
 
 /* bottom bar */
 .ft-bar{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;border-top:1px solid rgba(11,13,14,.28);padding-block:22px 26px}
-.ft-mark{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-size:36px;line-height:1;text-transform:uppercase;color:var(--bg);margin-right:auto}
+.ft-mark{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-size:36px;line-height:1;text-transform:uppercase;color:var(--bg)}
 .ft-bar span{font-size:18px;color:#2f3a10}
-.ft-bar span:last-child{flex-basis:100%;line-height:1.5}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 28px}
+.ft-legal a{font-size:18px;font-weight:700;color:var(--bg);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding-block:6px}
+.ft-legal a:hover{text-decoration-thickness:3px}
 
 @media (max-width:900px){
   .ft-grid{grid-template-columns:1fr}

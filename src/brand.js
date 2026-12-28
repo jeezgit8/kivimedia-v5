@@ -52,7 +52,7 @@
   }
 
   /* never cover a call to action or key text: shrink to the two swatches while the full switch would sit on one */
-  const avoid = [...document.querySelectorAll("main a.button, #footer a.button, .rs-title, .cx-text p:last-child, .ft-bar span:last-child")];
+  const avoid = [...document.querySelectorAll("main a.button, #footer a.button, .rs-title, .cx-text p:last-child, .ft-legal, .ft-bar span")];
   let full = null, queued = false;
   function measure() { box.classList.remove("is-compact"); full = box.getBoundingClientRect(); fit(); }
   function fit() {
@@ -68,6 +68,7 @@
 
   buttons.forEach(b => b.addEventListener("click", () => set(b.dataset.set)));
   mark();
+  try { sessionStorage.setItem("kmV4Brand", current()); } catch (e) {}   // a ?brand= link carries over to terms.html too
   box.hidden = false;
   measure();
   let settle = 0;

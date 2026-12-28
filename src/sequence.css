@@ -85,7 +85,7 @@
   .cx-card{min-width:0;padding:13px 16px}
   .cx-spark{width:120px;height:36px}
   .cx-chip[style*="--c:2"],.cx-chip[style*="--c:3"]{display:none}
-  .cx-step .cx-chip{left:auto;right:var(--pad);top:calc(var(--y) * .6 + 150px)}
+  .cx-step .cx-chip{left:auto;right:var(--pad);top:calc(var(--y) * .45 + 140px)}
   .cx-step .cx-chip.cx-pill{right:auto;left:var(--pad)}
   .cx-step{min-height:620px}
   .cx-media::after{background:linear-gradient(180deg,rgba(11,13,14,.96) 0%,rgba(11,13,14,.6) 14%,rgba(11,13,14,.18) 30%,rgba(11,13,14,0) 42%),linear-gradient(0deg,rgba(11,13,14,.95) 0%,rgba(11,13,14,.7) 34%,rgba(11,13,14,.1) 70%)}

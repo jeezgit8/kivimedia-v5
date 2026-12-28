@@ -36,13 +36,13 @@
 .pr-on .pr-body p{font-size:clamp(18px,1.4vw,21px)}
 
 /* landing impact */
-.pr-on .pr-card.is-hit .pr-n{animation:prSlam .95s cubic-bezier(.2,1.35,.3,1) both}
+.pr-on .pr-card.is-hit .pr-n{animation:prSlam 1.1s cubic-bezier(.16,1,.3,1) both}
 .pr-on .pr-card.is-hit h3{animation:prWipe .8s cubic-bezier(.77,0,.18,1) .08s both}
 .pr-on .pr-card.is-hit p{animation:prUp .8s var(--ease) .28s both}
 .pr-on .pr-card.is-hit::before{animation:prFlash 1.1s ease-out both}
 .pr-on .pr-close.is-hit .lede{animation:prUp .9s var(--ease) both}
 .pr-on .pr-close.is-hit .button{animation:prFade .7s ease .35s both}
-@keyframes prSlam{from{opacity:0;transform:translate3d(28%,0,0) scale(1.22)}}
+@keyframes prSlam{from{opacity:0;transform:translate3d(16%,0,0) scale(1.1)}}
 @keyframes prWipe{from{clip-path:inset(-12% 100% -12% 0)}to{clip-path:inset(-12% -6% -12% 0)}}
 @keyframes prUp{from{opacity:0;transform:translate3d(0,18px,0)}}
 @keyframes prFade{from{opacity:0}}

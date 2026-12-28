@@ -1,0 +1,13 @@
+/* Kivi Media V4 — plain reading page (terms.html) */
+.lg-head{padding-block:22px}
+.lg-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.lg-back{font-size:18px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.lg-back:hover{color:var(--lime)}
+.legal main{min-height:80vh}
+.lg-body{padding-block:clamp(56px,8vw,110px)}
+.lg-body>*{max-width:760px}
+.lg-body h1{font-size:clamp(64px,9vw,132px);margin-bottom:22px}
+.lg-body h2{font-size:clamp(32px,3.2vw,46px);margin:48px 0 14px}
+.lg-body p{font-size:clamp(18px,1.4vw,20px);line-height:1.65;margin-bottom:14px}
+.lg-date{font-weight:700}
+.lg-body p a{font-weight:700;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}

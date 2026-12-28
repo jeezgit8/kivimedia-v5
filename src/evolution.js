@@ -5,12 +5,11 @@
   const scene = sec && sec.querySelector('.ev-scene');
   if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const card = scene.querySelector('.ev-card');
+  const card = scene.querySelector('.ev-card'), stage = scene.querySelector('.ev-stage');
   const wrap = card.querySelector('.ev-slices');
   const faces = [...card.querySelectorAll('.ev-face')];
   const flaps = [...card.querySelectorAll('.ev-flap-in')];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   /* copy layer: label / year / description, cloned from the two eras (screen readers keep the originals) */
   const copy = document.createElement('div');
@@ -51,27 +50,29 @@
       wrap.style.setProperty('--y' + k, (h - bh) / 2 + 'px');
     });
     wrap.style.setProperty('--sw', w / N + 'px');
-    update();
+    follow.snap();
   }
 
   /* timeline (p = 0..1 through the pinned scene)
-     .00–.12 hold on 2015–2016 · .12–.70 slices flip left to right, year counts up
-     .24–.70 ledger rows flip one by one · .70–1 hold on today */
-  const A = .12, B = .70, SPAN = .3;
+     .00–.10 hold on 2015–2016 · .10–.76 slices flip left to right, year counts up
+     .24–.72 ledger rows flip one by one · .76–1 hold on today
+     q follows the scroll with weight (motion.js); it is negative while the card is still arriving */
+  const A = .10, B = .76, SPAN = .4;
   const first = new Date().getFullYear() > 2016 ? 2016 : 2015, last = new Date().getFullYear();
   let shown = '';
-  function update() {
-    const r = scene.getBoundingClientRect(), vh = innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;
-    const p = clamp(-r.top / (r.height - vh));
+  const follow = kmFollow(() => {
+    const r = scene.getBoundingClientRect();
+    return r.bottom < 0 || r.top > innerHeight ? null : Math.min(1, -r.top / (r.height - stage.offsetHeight));
+  }, q => {
+    const p = clamp(q), vh = stage.offsetHeight;
 
     // card settles in as it arrives
-    const arrive = ease(clamp(1 - r.top / vh));
-    card.style.scale = r.top > 0 ? (0.9 + 0.1 * arrive).toFixed(4) : '';
+    const arrive = kmSmooth(clamp(1 + q * (scene.offsetHeight - vh) / vh));
+    card.style.scale = q < 0 ? (0.9 + 0.1 * arrive).toFixed(4) : '';
 
     const step = N > 1 ? (B - A - SPAN) / (N - 1) : 0;
     slices.forEach((s, i) => {
-      const t = ease(clamp((p - A - i * step) / SPAN));
+      const t = kmSmooth(clamp((p - A - i * step) / SPAN));
       const lift = Math.sin(t * Math.PI);
       s.style.transform = `translateZ(${(lift * 70).toFixed(1)}px) rotateY(${(t * 180).toFixed(2)}deg)`;
       s.style.setProperty('--d', (lift * .55).toFixed(3));
@@ -86,14 +87,13 @@
     sec.classList.toggle('ev-now', f > .5);
 
     flaps.forEach((el, k) => {
-      const t = ease(clamp((p - (.24 + k * .13)) / .16));
+      const t = kmSmooth(clamp((p - (.24 + k * .13)) / .22));
       el.style.setProperty('--f', (t * -180).toFixed(1) + 'deg');
     });
-  }
+  });
 
   sec.classList.add('ev-on');
   fit();
-  let raf = 0;
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-  addEventListener('resize', () => { fit(); });
+  addEventListener('scroll', follow.kick, { passive: true });
+  kmResize(fit);
 })();

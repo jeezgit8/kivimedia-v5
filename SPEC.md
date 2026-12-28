@@ -39,7 +39,7 @@ A temporary client-review tool with two versions of the same page. **[BRAND.md](
 
 - **Proposed color** (default): everything described in this file. No attribute is set.
 - **Original Kivi Media brand color:** `html[data-brand="original"]`. Colors and fonts from kivimedia.co over the same layout, copy and motion. Every override is scoped to that attribute in `brand.css`, loaded last.
-- **Switch:** fixed at the bottom right, one button per version. Phones show "Original" and "Proposed". It shrinks to two swatches only while it would cover a button, the Results headline, a step description or the footer note.
+- **Switch:** fixed at the bottom right, one button per version. Phones show "Original" and "Proposed". It shrinks to two swatches only while it would cover a button, the Results headline, a step description or the footer links.
 - **State:** `?brand=original` or `?brand=proposed` in the link wins, then `sessionStorage` key `kmV4Brand`, then proposed. An inline `<head>` script applies it before first paint.
 - **On switching:** fonts load first (1.5s at most), the reader keeps their place, then `km-brand` (section colors in `fx.js`) and `resize` events re-measure the scenes.
 - **To remove it later:** delete `brand.css`, `brand.js`, the switch markup, the inline script and the two fonts, and drop `brand.js` from `check.mjs`.
@@ -66,6 +66,25 @@ Sections alternate dark and light; the transition layer relies on that rhythm.
 ## Motion system
 
 All motion lives in `src/fx.css` + `src/fx.js` (layered on top of `styles.css` + `app.js`). Every effect is off under `prefers-reduced-motion: reduce`, and the page stays fully readable without JavaScript.
+
+### The Jeez design standard: scroll weight (`motion.js` + `motion.css`)
+Approved on 29 December 2026 as the standard for all scroll motion. Follow it for every new scene.
+
+1. **Scenes have weight.** They start softly, glide on for about half a second when the scroll stops, and land gently. Use `kmFollow`; never tie a scene directly to the scroll position.
+2. **No bounce and no shake.** Nothing overshoots. Lean and tilt stay small (3° and 16° at most).
+3. **Gentle curves, long moves.** Use `kmSmooth`: the middle of a move runs at 1.5× scroll speed. The older cubic curve ran at 3×.
+4. **Text and image share one motion.** Both read the same smoothed value.
+5. **Page scrolling stays native.** Only the scenes have weight.
+6. **Phones get the same care.** Touch uses a lighter pull (14, against 10 on desktop), because a swipe already glides.
+7. **Reduced motion is respected**, as everywhere on the site.
+
+**How it works:** a critically damped spring on real time, so it feels the same at 60Hz and 120Hz. A scene that was off screen starts in place, so jumps and reloads don't replay it.
+
+**Used by:** the "New reality" headline and steps, Results, Our evolution, the Solutions zoom and the "How we work" cards. The section panel transitions and hero drift are attached to the page edge, so they follow the scroll directly.
+
+**Address bar on phones:** `kmResize` ignores the bar hiding or showing, so nothing re-measures or jumps mid-swipe. Scene progress uses the height of the pinned stage, not `innerHeight`. Full-screen photo scenes are `100lvh` tall on touch screens, and content at the bottom is lifted by `--km-bar`.
+
+**Short phones** (screen up to 700px tall, such as iPhone SE): one floating chip per step, no overline and a smaller headline in Results, and the source note fades when the CTA bar arrives.
 
 ### Preloader
 - **When it plays:** once per browser session (`sessionStorage` key `kmV4Pre`). It never plays with reduced motion.
@@ -148,7 +167,7 @@ Two pinned scenes inside `#change`. They take their cue from the Autopilot step 
   - This overline is excluded from the decode effect in `fx.js`.
 - **Steps scene** (`.cx-steps`, 400svh tall, sticky full-bleed stage):
   - Marketing (`event.webp`), then Sales (`florist.webp`), then Operations (`workflow.webp`).
-  - Each image wipes up from the bottom around its step boundary (clip-path).
+  - Each image wipes up from the bottom around its step boundary (clip-path), over 68% of a screen of scroll. The next title arrives just before the halfway point, as the wipe covers the old one.
   - The incoming image settles from a slight zoom, and the outgoing image is pushed up 9%.
   - The active step gets `.is-active`, which brings in its tag, title and copy, plus glass chips staggered by `--c`, and draws its arc and sparkline.
   - **Rail:** a left rail of pill buttons (the active one reads "Step 0N" and fills with progress) jumps to each step.
@@ -161,11 +180,11 @@ Two pinned scenes inside `#change`. They take their cue from the Autopilot step 
 Modelled on the sequence after step 3 on launch.joinautopilot.com.
 - **Growth scene** (`.rs-scene`, 330svh tall, sticky full-bleed stage):
   - **Photo:** `balloons.webp`, graded dark, pulls back from scale 1.24 to 1.06.
-  - **Curve:** an SVG revenue curve draws with scroll (from 4% to 54% progress). A glass fill under it is clipped to the tip, and a white marker (with a fading drop line) rides the tip.
+  - **Curve:** an SVG revenue curve draws with scroll (from 3% to 58% progress). A glass fill under it is clipped to the tip, and a white marker (with a fading drop line) rides the tip.
   - **Figure:** counts from $1.20M to $1.8M. Once it's grown, the lime "+50% revenue" pill and the source note appear.
   - **Headline:** after 50%, "Change looks better / when it pays off." arrives word by word at the bottom right.
-  - **Shrink (70–90%):** the scene insets to a rounded card (`clip-path: inset(... round 32px)`).
-  - **CTA bar (from 76%):** a glass bar rises with "What would a $600K difference change for you?" and the stack-map CTA. The headline fades as the bar arrives.
+  - **Shrink (67–93%):** the scene insets to a rounded card (`clip-path: inset(... round 32px)`).
+  - **CTA bar (from 73%):** a glass bar rises with "What would a $600K difference change for you?" and the stack-map CTA. The headline fades as the bar arrives.
   - **Phones:** the curve runs in a band between the figure and the headline, the marker is hidden and the stroke is thicker.
 - **Ruled split** (`.rs-split`): big Anton statements in ruled rows on the left; a sticky rounded image on the right crossfades to the row in the middle of the screen. Phones show each row's image inline.
 - **No JS or reduced motion:** `.rs-on` is never added, so the card shows the final state (full curve, $1.8M, pill, headline) with the bar under it.
@@ -175,14 +194,14 @@ Modelled on the sequence after step 3 on launch.joinautopilot.com.
 - **Inspiration:** the hero of wearetheromans.com (a slanted video box set inside a giant headline that grows to full screen). This is our own version, built with photos.
 - **Headline:** "BUILT FOR [window] THE WAY" in white, then "BUSINESS ACTUALLY WORKS." in lime with a slight slant, centred. The window is a 1.7em × 0.74em slot slanted 12°.
 - **Window:** a slow reel of `workflow.webp`, `florist.webp` and `event.webp` (crossfade every 3.5s, each zooming 1.2 → 1.05).
-- **Zoom:** pinned for 330svh (290svh on phones). From 8% to 60% of the scroll, the window grows from its slot to the full stage. It is a full-size layer scaled down and clipped to the slot's parallelogram, so the whole picture shows at every size. The slant straightens to 0, "Built for" and "the way" are pushed off to the sides, and the lime line and overline fade.
-- **Over the image:** the image darkens (55–70%), then the lede (large, white, centred) and the "Discuss your challenge" bar rise in at 66%.
+- **Zoom:** pinned for 330svh (290svh on phones). From 5% to 68% of the scroll, the window grows from its slot to the full stage. It is a full-size layer scaled down and clipped to the slot's parallelogram, so the whole picture shows at every size. The slant straightens to 0, "Built for" and "the way" are pushed off to the sides, and the lime line and overline fade.
+- **Over the image:** the image darkens (58–74%), then the lede (large, white, centred) and the "Discuss your challenge" bar rise in at 70%.
 - **Reduced motion or no JS:** the headline with a still photo in the slot, then the lede and the CTA bar.
 
 ### Horizontal process cards ("How we work")
 - **Layout:** the whole section is one pinned horizontal run of eight slides: the headline ("How we work / AI does the heavy lifting. People make the calls."), six huge process cards, then a closing slide with the lede and the "Start the conversation" button. Slides are 66vw wide (up to 1040px; 80vw on phones) and up to 64svh tall, with the active slide centred. Each slide gets about 0.8 screens of scroll (0.7 on phones).
-- **Pacing:** each card lands and holds. The move between cards uses the middle 60% of that card's scroll, eased, with a smoothed follow for inertia.
-- **Impact:** the track skews with speed (up to ±9°). Slides off centre turn in 3D (up to 30°), shrink by 10% and dim (the headline and closing slides fade instead). When a card lands, its outlined number slams in from the right, the title wipes in, the text rises and a ring flashes around the card. When the closing slide lands, the lede rises and the button fades in. There is no counter or progress line.
+- **Pacing:** each card lands and holds. The move between cards uses the middle 80% of that card's scroll, eased, with scroll weight.
+- **Impact:** the track leans slightly with speed (up to ±3°). Slides off centre turn in 3D (up to 16°), shrink by 8% and dim (the headline and closing slides fade instead). When a card lands, its outlined number glides in from the right, the title wipes in, the text rises and a ring flashes around the card. When the closing slide lands, the lede rises and the button fades in. There is no counter or progress line.
 - **Styling:** white, ink and white cards alternate, and the last card ("It runs.") is lime. Numbers are outlined in Anton.
 - **Reduced motion or no JS:** the headline, then a static grid of cards (3 columns, 2 on tablets, 1 on phones), then the lede and button.
 
@@ -194,7 +213,7 @@ Inspired by the footer on wearetheromans.com.
 - **Layout:** brand lime (`--lime`) with ink (`--bg`) type and ink hairlines at 28%, at least one screen tall. The button is ink with lime text. Nav links underline on hover.
   - **Giant headline:** "LET'S TALK" in Anton (self-hosted `anton-latin.woff2`, SIL OFL), fitted edge to edge by JS. It links to the booking form.
   - **Ruled three-column grid:** a lead line with a "Book a 20-minute call" button; large condensed nav links; "Start here" with the stack-map link.
-  - **Bottom bar:** "KIVI MEDIA" wordmark, copyright and the preview note.
+  - **Bottom bar:** "KIVI MEDIA" wordmark, Privacy Policy (the official page on kivimedia.co, new tab), Terms (`terms.html`) and copyright.
 - **Curtain reveal:**
   - `main` sits above the footer (z-index 1, and inherits the body colour so the section panels still work).
   - The footer starts tucked underneath and rises at half speed, so the page lifts off it.
@@ -215,7 +234,7 @@ Inspired by the footer on wearetheromans.com.
 ### Our evolution (`#about`)
 
 - **Scene:** pinned for 340svh (300svh on phones). One full-width card replaces the two side-by-side era cards.
-- **Flip:** the card is cut into 10 vertical slices (6 on phones). From 12% to 70% of the scroll they turn over left to right in 3D, lifting toward the viewer and darkening edge-on, so the 2015–2016 photo becomes the Today photo. A dark backing fills the gaps.
+- **Flip:** the card is cut into 10 vertical slices (6 on phones). From 10% to 76% of the scroll they turn over left to right in 3D, lifting toward the viewer and darkening edge-on, so the 2015–2016 photo becomes the Today photo. A dark backing fills the gaps.
 - **Year:** the big number counts up with the flip (2015–2016, 2016 … this year, then TODAY), rolling in on each change. It turns lime once past halfway, when the label and description swap to "The next chapter".
 - **What changed:** a glass panel on the card with three split-flap rows (Podcast → AI integration, Online school → Custom software, Community → Business systems), each flipping in turn.
 - **Accessibility:** the real era text stays in the DOM, visually hidden. The animated copy layer is `aria-hidden`.
@@ -237,6 +256,8 @@ Inspired by the footer on wearetheromans.com.
 src/index.html   sections and copy (+ preloader markup, inline preloader gate in <head>)
 src/styles.css   brand, layout, responsive rules, base reveals
 src/app.js       header state, progress bar, hero parallax, counters, filters, menu, FAQ
+src/motion.js    the Jeez design standard: shared scroll weight, real-resize helper
+src/motion.css   phone rules for pinned scenes: address bar, short screens
 src/fx.css       transition layer styles
 src/fx.js        transition layer behaviour
 src/hero.css     hero: human × machine layout, hands, spark, responsive rules
@@ -255,6 +276,7 @@ src/process.css   how we work: headline / cards / closing slides, pinned horizon
 src/process.js    how we work: track sizing, scroll timeline with dwell, tilt/skew, landing
 src/footer.css   footer: giant fitted headline, ruled grid, curtain reveal
 src/footer.js    footer: headline fit, parallax reveal, letter rise, header hide
+src/terms.html   website terms; src/legal.css is its plain reading layout
 src/type.css     display type: Anton titles site-wide, sizes, mask padding
 src/anton-latin.woff2  Anton display font (all titles)
 src/brand.css    color study: original brand layer + the switch
@@ -268,6 +290,7 @@ scripts/         dev server, build (copies src → dist), source check
 
 These are carried over from the README.
 
+- **Terms:** the text in `terms.html` is a draft. The client (ideally with a lawyer) must approve it, and decide on governing law and the legal company name.
 - **Booking link:** "Book a 20-minute call" still points to the V3 booking form.
 - **Solutions cards (hidden for now):** the filters and product cards in `#solutions` carry the `hidden` attribute until the card design is reworked, so the section shows only the headline, intro and CTA. To bring them back, remove `hidden` from `.filters` and `#product-panel` in `index.html`. The product panels are workflow illustrations, not real screenshots.
 - **JNM Events figure:** the revenue figure and the repository-activity numbers need permission and attribution.

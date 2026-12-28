@@ -132,7 +132,7 @@ html[data-brand="original"] .pr-card::after{background:var(--km-black)}
 
 /* ---------- footer: teal with white ---------- */
 html[data-brand="original"] .footer{background:var(--km-teal);color:#fff}
-html[data-brand="original"] .footer :is(.ft-big,.ft-nav a,.ft-meta .text-link,.ft-mark,.ft-col p,.ft-bar span){color:#fff}
+html[data-brand="original"] .footer :is(.ft-big,.ft-nav a,.ft-meta .text-link,.ft-mark,.ft-col p,.ft-bar span,.ft-legal a){color:#fff}
 html[data-brand="original"] .footer .ft-big:hover{color:var(--km-black)}
 html[data-brand="original"] .footer .ft-meta .text-link:hover{color:#fff;border-bottom-color:transparent}
 html[data-brand="original"] .ft-big:focus-visible{outline-color:#fff}

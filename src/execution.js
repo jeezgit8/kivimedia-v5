@@ -44,7 +44,7 @@
   }
   if (ctx) {
     size();
-    addEventListener("resize", size, { passive: true });
+    kmResize(size);
     if (reduced) draw(0);
     else {
       let visible = false, last = 0;
