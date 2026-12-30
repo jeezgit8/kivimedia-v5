@@ -1,6 +1,6 @@
 # Kivi Media V4
 
-A portable export of the rebuilt Kivi Media V4 private preview. The website retains the current V4 design, copy, interactions, animated reveals, scroll progress, parallax, product-category filtering, FAQ, and optimized imagery.
+The Kivi Media V4 homepage: the full source, ready to run, edit and deploy. Design brief: SPEC.md. Colors and fonts: BRAND.md. Rules for Claude Code: CLAUDE.md.
 
 ## Quick start in VS Code
 
@@ -32,15 +32,17 @@ Kivi-Media-V4/
 ├── scripts/
 │   ├── serve.mjs       # Local development server / production preview
 │   ├── build.mjs       # Generates dist/ from src/
-│   └── check.mjs       # Source checks
+│   ├── check.mjs       # Source checks
+│   └── grade.mjs       # Shared color grade for photos (needs handoff/original-photos/ and Chrome)
 ├── .vscode/            # VS Code settings and build/dev/check tasks
 ├── package.json
 ├── package-lock.json
 ├── vercel.json
+├── SPEC.md / BRAND.md / CLAUDE.md
 └── README.md
 ```
 
-Edit **src/**, not the generated **dist/** directory. The images deliberately retain their original relative locations so the deployed V4 source remains byte-for-byte intact.
+Edit **src/**, not the generated **dist/** directory.
 
 ## Useful commands
 
@@ -62,6 +64,6 @@ No Vercel MCP connection is needed to run or edit this source locally. Deploymen
 - V4 is a lightweight reconstruction inspired by V3's animations, not a copy of the original V3 source. It does not require GSAP or Three.js.
 - The project uses native scroll, Intersection Observer, CSS transitions/transforms, optimized WebP assets, and a reduced-motion preference.
 - The booked-call link currently points to the existing V3 booking form. Replace it with the final booking URL when approved.
-- The product panels are labeled illustrative workflows, not actual product screenshots. Replace these with verified product screenshots and update descriptions when approved.
+- The product cards use illustrative photos, not product screenshots.
 - Confirm permission, timeframes and attribution for every named client, figure and quote (see the open items in SPEC.md) before public launch, and test mobile scroll performance on real devices.
-- This export contains no ChatGPT Sites-specific hosting configuration, credentials, or private site authentication.
+- The project contains no credentials.

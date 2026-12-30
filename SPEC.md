@@ -334,7 +334,7 @@ These are carried over from the README.
 - **Terms:** the text in `terms.html` is a draft. The client (ideally with a lawyer) must approve it, and decide on governing law and the legal company name.
 - **Booking link:** every "Book a strategy call" button still opens the V3 booking form. The copy says 20 minutes; zivraviv.com/av offers kivimedia.co/15 ("Book 15 minutes with Ziv"). The client must confirm the right link.
 - **Product links:** no pages were found for TCE, Booked Solid, KM Hub, Booster Monster, KMBot, BloomLine or KM Boards, so those buttons go to `#contact`.
-- **Photos:** apart from Ziv's portrait, the photos are stock-style scenes, not the named clients.
+- **Photos:** `client-*.webp` are real client event photos. The others (crew, product cards, offices, the 2016 scene) are illustrative, not the named clients.
 - **Permissions:** confirm that every named client, figure and quote may be published.
 - **"208 projects":** the previous version said this number counts repositories, not finished client projects. Confirm the new wording.
 - **Mobile testing:** test mobile scroll performance on real devices, especially the panel clip-paths and the pinned scenes (evolution flip, process cards).
