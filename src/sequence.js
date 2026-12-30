@@ -4,10 +4,9 @@
    2) Pinned 1-2-3 stage: Marketing → Sales → Operations, imagery wipes up from the bottom as you scroll. */
 (function () {
   const sec = document.getElementById("change");
-  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // static layout stays
+  if (!sec || kmStatic) return;   // static layout stays
 
   const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
 
   /* split each headline line into masked words (text stays real text for screen readers) */
   const lines = [...sec.querySelectorAll(".cx-line")].map(line => {
@@ -43,7 +42,7 @@
   sec.classList.add("cx-on");
 
   function rise(el, t, dist) {
-    const e = easeOut(t);
+    const e = kmSmooth(t);
     el.style.opacity = e.toFixed(3);
     el.style.transform = e >= 1 ? "none" : "translate3d(0," + ((1 - e) * dist).toFixed(1) + "px,0)";
   }
@@ -68,7 +67,7 @@
     lines.forEach((ws, li) => {
       const [a, b] = spans[li] || spans[spans.length - 1], slot = (b - a) / ws.length;
       ws.forEach((w, k) => {
-        const e = easeOut(clamp((q - a - k * slot) / (slot * 1.8)));
+        const e = kmSmooth(clamp((q - a - k * slot) / (slot * 1.8)));
         w.style.transform = e >= 1 ? "none" : "translate3d(0," + ((1 - e) * 110).toFixed(1) + "%,0)";
       });
     });
@@ -78,7 +77,7 @@
   /* steps: progress p over the pinned distance; s = 0 … N. Follows the scroll with weight (motion.js),
      and the copy switches from the same smoothed value, so text and photo move together */
   const stage = wrap.querySelector(".cx-stage");
-  const HALF = .34;                                    // a wipe runs from HALF before to HALF after its boundary
+  const HALF = kmPace.move / 2;                                    // a wipe runs from HALF before to HALF after its boundary
   const EARLY = .08;                                   // the next title arrives as the wipe covers the old one
   const follow = kmFollow(() => {
     const r = wrap.getBoundingClientRect();

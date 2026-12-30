@@ -1,0 +1,95 @@
+/* Kivi Media V4 — proof: the number bar under the hero (#proof) and the transformation deck in #results.
+   Pairs with proof.js. Base = static grid of cards (no JS, reduced motion). .tc-on = pinned deck. */
+
+/* ---------- number bar ---------- */
+.pb{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;margin-block:0;padding-block:clamp(26px,3vw,44px) clamp(44px,5vw,72px)}
+.pb-i{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:clamp(18px,2vw,28px) clamp(16px,2vw,30px) 0;border-top:1px solid rgba(255,255,255,.22)}
+.pb-i:first-child{padding-left:0}
+.pb dd{margin:0;font-family:var(--display);font-size:clamp(44px,4.6vw,76px);line-height:1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pb-to{color:var(--accent)}
+.pb-ar{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.6em;vertical-align:.12em}
+.pb dt{font-size:18px;line-height:1.4;color:var(--muted);max-width:270px}
+.pb-sr,.rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- transformation cards ---------- */
+.tc-stage{padding-top:clamp(70px,8vw,120px)}
+.results .tc-title{font-size:clamp(48px,5.4vw,88px);margin-bottom:clamp(24px,3vw,40px)}
+.tc-deck{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tc-card{position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto auto;border-radius:clamp(20px,2.2vw,32px);background:#fff;border:1px solid var(--km-rule);color:var(--ink)}
+.tc-main{padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+/* one overlay for all six photos, so the cards read as a set */
+.tc-card .tc-main{color:#fff;background:linear-gradient(180deg,rgba(var(--km-black-rgb),.5),rgba(var(--km-black-rgb),.8)),var(--photo) center/cover var(--km-black)}
+.tc-carolina{--photo:url('client-carolina-corp.webp')}
+.tc-west{--photo:url('client-84west-design.webp')}
+.tc-mix{--photo:url('client-itm-event.webp')}
+.tc-progobo{--photo:url('client-progobo.webp')}
+.tc-schools{--photo:url('corporate-office.webp')}
+.tc-booked{--photo:url('client-itm-host.webp')}
+.tc-card .tc-client{color:var(--accent)}
+.tc-client{font-size:18px;font-weight:700;color:var(--km-teal-dark)}
+.tc-card h3{font-size:clamp(28px,2.4vw,38px)}
+.tc-n{display:block;margin-bottom:.1em;text-transform:none;font-size:clamp(68px,7vw,112px);line-height:.95;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tc-n i{font:700 .55em/1 Arial,Helvetica,sans-serif;vertical-align:.14em;color:var(--km-teal)}
+.tc-card h3.tc-line{font-size:clamp(44px,4.4vw,72px)}
+.tc-before,.tc-after{padding:clamp(18px,2vw,30px) clamp(22px,2.6vw,40px)}
+.tc-before{background:#e8eaec}
+.tc-after{background:var(--km-teal);color:#fff}
+.tc-k{font-size:18px;font-weight:700;margin-bottom:6px}
+.tc-t{font-size:clamp(18px,1.6vw,23px);line-height:1.4}
+.tc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:clamp(36px,4vw,60px) clamp(80px,9vw,130px)}
+.tc-foot p{font-family:var(--display);font-size:clamp(36px,3.6vw,60px);line-height:1.05}
+
+/* ---------- pinned deck ---------- */
+.tc-on .tc-scene{position:relative}
+.tc-on .tc-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding-top:116px;padding-bottom:clamp(24px,4svh,44px);overflow:hidden;overflow:clip}
+.tc-on .tc-title{flex:none;margin-bottom:clamp(30px,5svh,52px)}
+.tc-on .tc-deck{position:relative;display:block;flex:1;min-height:0;max-height:620px}
+.tc-on .tc-card{position:absolute;inset:0;grid-template:1fr 1fr/1.15fr 1fr;transform-origin:50% 0;will-change:transform;box-shadow:0 -14px 40px rgba(18,20,25,.12)}
+.tc-on .tc-main{grid-row:1/-1}
+.tc-on .tc-before,.tc-on .tc-after{display:flex;flex-direction:column;justify-content:center}
+.tc-on .tc-n{font-size:clamp(96px,11vw,184px)}
+.tc-on .tc-card h3{font-size:clamp(32px,3.2vw,52px)}
+.tc-on .tc-card h3.tc-line{font-size:clamp(52px,5.8vw,96px)}
+.tc-on .tc-t{font-size:clamp(20px,1.9vw,28px)}
+.tc-on .tc-card::after{content:"";position:absolute;inset:0;background:var(--km-black);opacity:var(--dim,0);pointer-events:none}
+/* the change itself: "after" wipes up over the card once it lands */
+.tc-on .tc-after{clip-path:inset(100% 0 0 0);transition:clip-path var(--t-move) var(--ease)}
+.tc-on .tc-after>*{opacity:0;translate:0 22px;transition:opacity var(--t-move) var(--ease) .45s,translate var(--t-move) var(--ease) .45s}
+.tc-on .tc-before .tc-t{transition:opacity var(--t-move) var(--ease) .3s}
+.tc-on .is-hit .tc-after{clip-path:inset(0)}
+.tc-on .is-hit .tc-after>*{opacity:1;translate:0 0}
+.tc-on .is-hit .tc-before .tc-t{opacity:.78}
+.tc-on .tc-n{clip-path:inset(-10% 100% -10% 0);transition:clip-path var(--t-move) var(--ease)}
+.tc-on .is-hit .tc-n{clip-path:inset(-10% -6% -10% 0)}
+.tc-on .tc-n:has(i){font-size:clamp(80px,8vw,136px)}
+
+@media(max-width:900px){
+  .pb{grid-template-columns:1fr 1fr;row-gap:30px}
+  .pb-i{padding-inline:0 16px}
+  .pb-i:first-child{grid-column:1/-1}
+  .pb-i:last-child{padding-right:0}
+  .pb dd{font-size:clamp(46px,13vw,76px)}
+  .tc-deck{grid-template-columns:1fr}
+  .tc-on .tc-stage{padding-top:98px;padding-bottom:20px}
+  .results .tc-title{font-size:clamp(38px,10.5vw,60px)}
+  .tc-on .tc-title{margin-bottom:26px}
+  .tc-on .tc-card{grid-template:1fr auto auto/1fr}
+  .tc-on .tc-main{grid-row:auto}
+  .tc-on .tc-n{font-size:clamp(72px,22vw,130px)}
+  .tc-on .tc-n:has(i){font-size:clamp(58px,17vw,100px)}
+  .tc-on .tc-card h3.tc-line{font-size:clamp(40px,11.5vw,72px)}
+  .tc-on .tc-t{font-size:18px}
+  .tc-main,.tc-before,.tc-after{padding-inline:20px}
+  .tc-before,.tc-after{padding-block:14px}
+  .tc-foot .button{width:100%}
+}
+@media(max-width:900px) and (max-height:700px){
+  .results.tc-on .tc-title{font-size:32px;margin-bottom:22px}
+  .tc-on .tc-main{gap:6px;padding-block:12px}
+  .tc-before,.tc-after{padding-block:10px}
+  .tc-k{margin-bottom:2px}
+  .tc-on .tc-card h3{font-size:28px}
+  .tc-on .tc-n{font-size:60px}
+  .tc-on .tc-n:has(i){font-size:52px}
+  .tc-on .tc-card h3.tc-line{font-size:38px}
+}

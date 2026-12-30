@@ -4,7 +4,7 @@ One-page marketing site in plain HTML, CSS and JavaScript. No framework, no runt
 
 **Read [SPEC.md](SPEC.md) before changing anything.** It is the full build brief: colors, fonts, section order, motion system, components and file map. Every value in it matches `src/`. If you change the site, update SPEC.md in the same change so the two stay in step.
 
-**Read [BRAND.md](BRAND.md) before touching any color or font.** The site has two switchable versions, proposed (default) and original. Original-brand changes go only in `src/brand.css`, scoped to `html[data-brand="original"]`.
+**Read [BRAND.md](BRAND.md) before touching any color or font.** The original Kivi Media colors apply everywhere; lime is retired. The site has two switchable font options: original (option 1) and Anton (option 2, default). Colors and option 1 fonts go in `src/brand.css`; only the option 1 fonts are scoped to `html[data-brand="original"]`.
 
 ## House rules (never break these)
 
@@ -23,9 +23,10 @@ All scroll motion has weight: soft start, a glide of about half a second, a gent
 - `npm run dev` runs a local preview at http://localhost:5173 and reloads it when files change.
 - `npm run check` checks syntax, internal links, asset paths, reduced-motion support and the house rules.
 - `npm run build` writes `dist/`. `npm run preview` serves that build at http://localhost:4173.
-- Titles use the Anton font (`src/type.css`). All other text uses Arial or Helvetica. The brand accent is lime `#c3ff35`.
+- By default, titles use the Anton font (`src/type.css`) and all other text uses Arial or Helvetica. CTAs are yellow `#f7c539`, cards and the footer teal `#237e8a`, and accent text on dark turquoise `#50cdd9`.
 - Keep reduced-motion support working: every new animation needs a `prefers-reduced-motion` fallback.
-- Use WebP for new images and keep them small.
+- Use WebP for new images and keep them small. Put the original in `handoff/original-photos/` and run `node scripts/grade.mjs`, so every photo gets the same color grade. Never adjust photo colors with CSS filters.
+- Transitions use only `--ease`, `--t-ui`, `--t-out`, `--t-move` and `--t-gap` (`styles.css`). Scroll scenes use `kmPace` (`motion.js`).
 
 ## Deploy
 

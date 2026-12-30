@@ -8,6 +8,13 @@
                          draw(p, v) → paint the scene at progress p (v = its speed per second)
    returns { kick, snap }: kick on scroll, snap to redraw at once (load, real resize).
    kmResize(fn)          runs fn on real resizes only, not when a phone's address bar hides or shows. */
+/* pinned scenes need height. With reduced motion, or on a phone held sideways, every scene keeps its static layout. */
+const kmFlat = matchMedia("(orientation: landscape) and (max-height: 500px) and (pointer: coarse)");
+window.kmStatic = kmFlat.matches || matchMedia("(prefers-reduced-motion: reduce)").matches;
+kmFlat.addEventListener("change", () => location.reload());     // turning the phone switches layout; the browser keeps the scroll position
+/* the shared scroll pace, in screens of scroll. One card or step = step (it moves for `move` of that, then holds);
+   one big scene (growth curve, flip, zoom) = scene. Keep every scene on these, so the page has one speed. */
+window.kmPace = { step: .8, move: .75, scene: 1.1 };
 window.kmTouch = matchMedia("(pointer: coarse)").matches;
 window.kmSmooth = t => t * t * (3 - 2 * t);            // gentle ease: the middle runs 1.5× scroll speed, not 3×
 window.kmFollow = function (read, draw) {

@@ -1,24 +1,9 @@
 "use strict";
-/* Hero — Human × Machine. Hover (or tap) the hands to connect them; a light
-   canvas dust field replaces the original Three.js particles. No libraries. */
+/* Hero and final CTA: light canvas dust over real event photography. No libraries. */
 (function () {
   const hero = document.querySelector(".hero-hm");
   if (!hero) return;
-  const scene = document.getElementById("hm-scene"), hint = hero.querySelector(".hm-hint");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  /* ---------- connect / release ---------- */
-  if (!reduced) {
-    const set = on => hero.classList.toggle("is-on", on);
-    if (canHover) {
-      scene.addEventListener("pointerenter", () => set(true));
-      scene.addEventListener("pointerleave", () => set(false));
-    } else {
-      if (hint) hint.textContent = "Tap to connect";
-      scene.addEventListener("click", () => set(!hero.classList.contains("is-on")));
-    }
-  } else if (hint) hint.textContent = "Human insight, machine momentum";
 
   /* ---------- dust: slow 3D drift of warm and teal points (one canvas per host, ~30 fps) ----------
      Used by the hero and by the final CTA (#contact). */

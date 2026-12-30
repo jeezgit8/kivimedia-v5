@@ -2,7 +2,7 @@
 .lg-head{padding-block:22px}
 .lg-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .lg-back{font-size:18px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
-.lg-back:hover{color:var(--lime)}
+.lg-back:hover{color:var(--accent)}
 .legal main{min-height:80vh}
 .lg-body{padding-block:clamp(56px,8vw,110px)}
 .lg-body>*{max-width:760px}

@@ -9,16 +9,14 @@ h1,h2{line-height:.94!important}
 h3{line-height:1!important}
 
 /* bigger sizes: Anton is condensed, so titles can grow and still fit */
-.hero-hm h1{font-size:clamp(56px,7.2vw,124px)}
 .section-top h2,.change h2,.execution h2,.process h2,.faq h2,.final h2{font-size:clamp(54px,7vw,112px)}
-.change .cx-title{font-size:clamp(56px,8.6vw,150px)}
+.change .cx-title{font-size:clamp(56px,7.2vw,128px)}
 .final h2{font-size:clamp(58px,8vw,128px)}
-.cx-text h3{font-size:clamp(64px,8vw,132px)}
+.cx-text h3{font-size:clamp(48px,5vw,84px)}
 
 @media (max-width:760px){
-  .hero-hm h1{font-size:clamp(48px,14vw,72px)}
   .section-top h2,.change h2,.execution h2,.process h2,.faq h2,.final h2,.change .cx-title{font-size:clamp(50px,14vw,80px)}
-  .cx-text h3{font-size:clamp(56px,17vw,84px)}
+  .cx-text h3{font-size:clamp(38px,10.8vw,56px)}
 }
 
 /* word / line masks: room for Anton's tall caps and apostrophes */
@@ -26,7 +24,8 @@ h3{line-height:1!important}
 .fx-w{padding-top:.1em;margin-top:-.1em}
 .cx-w{padding-top:.1em;margin-top:-.1em}
 
-/* numbers read as titles too */
+/* numbers and display lines read as titles too */
+.pr-again,.ex-more,.tc-foot p{text-transform:uppercase}
 
 /* two-column sections: keep headlines to three lines or fewer */
 .section-top h2,.execution h2,.process h2,.faq h2{font-size:clamp(52px,5.4vw,88px)}

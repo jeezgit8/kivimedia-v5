@@ -28,7 +28,6 @@ Kivi-Media-V4/
 │   ├── styles.css      # Brand styling, responsive layouts, animations
 │   ├── app.js          # Scroll, counters, solution filters, mobile menu and FAQ
 │   ├── fx.css / fx.js  # Transition layer: preloader, masked type, section panels, reveals
-│   ├── hero.webp       # Cinematic hero image
 │   └── *.webp          # Optimized website visuals
 ├── scripts/
 │   ├── serve.mjs       # Local development server / production preview
@@ -64,5 +63,5 @@ No Vercel MCP connection is needed to run or edit this source locally. Deploymen
 - The project uses native scroll, Intersection Observer, CSS transitions/transforms, optimized WebP assets, and a reduced-motion preference.
 - The booked-call link currently points to the existing V3 booking form. Replace it with the final booking URL when approved.
 - The product panels are labeled illustrative workflows, not actual product screenshots. Replace these with verified product screenshots and update descriptions when approved.
-- Confirm permission, timeframes and attribution for the JNM Events revenue figure and repository activity before public launch, and test mobile scroll performance on real devices.
+- Confirm permission, timeframes and attribution for every named client, figure and quote (see the open items in SPEC.md) before public launch, and test mobile scroll performance on real devices.
 - This export contains no ChatGPT Sites-specific hosting configuration, credentials, or private site authentication.

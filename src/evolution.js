@@ -1,9 +1,9 @@
-/* Our evolution: pinned card that flips, slice by slice, from 2015–2016 to today.
+/* Our evolution: pinned card that flips, slice by slice, from 2016 to today.
    Scroll drives everything; nothing runs with reduced motion (static two-card layout stays). */
 (() => {
   const sec = document.getElementById('about');
   const scene = sec && sec.querySelector('.ev-scene');
-  if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!scene || kmStatic) return;
 
   const card = scene.querySelector('.ev-card'), stage = scene.querySelector('.ev-stage');
   const wrap = card.querySelector('.ev-slices');
@@ -11,14 +11,14 @@
   const flaps = [...card.querySelectorAll('.ev-flap-in')];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  /* copy layer: label / year / description, cloned from the two eras (screen readers keep the originals) */
+  /* copy layer: year / description, cloned from the two eras (screen readers keep the originals) */
   const copy = document.createElement('div');
   copy.className = 'ev-copy';
   copy.setAttribute('aria-hidden', 'true');
   const stack = sel => { const d = document.createElement('div'); d.className = 'ev-stack'; faces.forEach(f => d.appendChild(f.querySelector(sel).cloneNode(true))); return d; };
   const year = document.createElement('p');
   year.className = 'ev-year';
-  copy.append(stack('.ev-label'), year, stack('.ev-desc'));
+  copy.append(year, stack('.ev-desc'));
   card.insertBefore(copy, card.querySelector('.ev-ledger'));
 
   /* image sizes, for a cover fit shared across the slices */
@@ -54,11 +54,11 @@
   }
 
   /* timeline (p = 0..1 through the pinned scene)
-     .00–.10 hold on 2015–2016 · .10–.76 slices flip left to right, year counts up
-     .24–.72 ledger rows flip one by one · .76–1 hold on today
+     .00–.10 hold on 2016 · .10–.71 slices flip left to right, year counts up
+     .24–.72 ledger rows flip one by one · .72–1 hold on today
      q follows the scroll with weight (motion.js); it is negative while the card is still arriving */
-  const A = .10, B = .76, SPAN = .4;
-  const first = new Date().getFullYear() > 2016 ? 2016 : 2015, last = new Date().getFullYear();
+  const A = .10, B = A + kmPace.scene / 1.8, SPAN = .4;     // 1.8 = screens of pinned scroll (evolution.css)
+  const first = 2016, last = new Date().getFullYear();
   let shown = '';
   const follow = kmFollow(() => {
     const r = scene.getBoundingClientRect();
@@ -79,7 +79,7 @@
     });
 
     const f = clamp((p - A) / (B - A));
-    const label = f <= 0 ? '2015–2016' : f >= 1 ? 'Today' : String(Math.round(first + f * (last - first)));
+    const label = f <= 0 ? '2016' : f >= 1 ? 'Today' : String(Math.round(first + f * (last - first)));
     if (label !== shown) {
       shown = label; year.textContent = label;
       year.classList.remove('is-roll'); void year.offsetWidth; year.classList.add('is-roll');

@@ -3,7 +3,7 @@
    then eased out to the whole stage (scale → 1, slant → 0). Nothing runs with reduced motion. */
 (() => {
   const scene = document.querySelector('.so-scene');
-  if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!scene || kmStatic) return;
 
   const sec = scene.closest('.solutions');
   const stage = scene.querySelector('.so-stage');
@@ -21,13 +21,13 @@
   }
 
   /* timeline (p = 0..1 through the pinned scene)
-     .00–.05 hold · .05–.68 window grows to full screen · .58–.74 image darkens · .70+ lede and CTA rise
+     .00–.05 hold · .05–.70 window grows to full screen · .58–.74 image darkens · .70+ lede and CTA rise
      p follows the scroll with weight (motion.js) */
   const follow = kmFollow(() => {
     const r = scene.getBoundingClientRect();
     return r.bottom < 0 || r.top > innerHeight ? null : clamp(-r.top / (r.height - stage.offsetHeight));
   }, p => {
-    const t = kmSmooth(clamp((p - .05) / .63));
+    const t = kmSmooth(clamp((p - .05) / (kmPace.scene / 1.7)));
 
     const x = lerp(S.x, 0, t), y = lerp(S.y, 0, t), w = lerp(S.w, W, t), h = lerp(S.h, H, t);
     const k = h * SLANT * (1 - t);

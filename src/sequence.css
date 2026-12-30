@@ -16,34 +16,35 @@
 .cx-step{position:relative;min-height:560px;border-radius:20px;overflow:hidden;background:#131617;isolation:isolate}
 .cx-media{position:absolute;inset:0;overflow:hidden;z-index:0}
 .cx-media img{width:100%;height:100%;object-fit:cover;display:block}
-.cx-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,14,.96) 0%,rgba(11,13,14,.6) 14%,rgba(11,13,14,.18) 30%,rgba(11,13,14,0) 42%),linear-gradient(0deg,rgba(11,13,14,.92) 0%,rgba(11,13,14,.55) 30%,rgba(11,13,14,0) 62%),linear-gradient(90deg,rgba(11,13,14,.55) 0%,rgba(11,13,14,0) 45%)}
+.cx-media::after{content:"";position:absolute;inset:0}
 .cx-chips{position:absolute;inset:0;z-index:1;pointer-events:none}
-.cx-text{position:absolute;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,52px);z-index:2;max-width:640px}
-.cx-tag{font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.cx-text{position:absolute;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);bottom:clamp(24px,4vw,52px);z-index:2;max-width:900px}
+.cx-tag{font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .cx-text h3{font-size:clamp(48px,6.2vw,96px);line-height:.95;letter-spacing:-.05em;margin-bottom:18px}
 .cx-text p:last-child{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#d4d7d2;max-width:520px}
 .cx-rail,.cx-dashes{display:none}
+
+@media (min-width:901px){.cx-text h3>span{display:block;text-wrap:balance}}   /* one sentence per line */
 
 /* glass UI chips laid over the imagery */
 .cx-chip{position:absolute;left:var(--x);top:var(--y);display:flex;flex-direction:column;gap:6px;color:#f3f4ef;font-size:18px;line-height:1.3;background:rgba(18,21,22,.46);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
 .cx-card{padding:16px 20px;border-radius:18px;min-width:250px}
 .cx-pill{flex-direction:row;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;white-space:nowrap}
 .cx-k{display:flex;align-items:center;gap:10px;font-weight:700}
-.cx-s{color:#c9ccc7}
-.cx-dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(195,255,53,.2)}
-.cx-check{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#121510;font-size:18px;font-weight:700;line-height:1}
+.cx-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(80,205,217,.2)}
+.cx-check{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#121510;font-size:18px;font-weight:700;line-height:1}
 .cx-spark{width:160px;height:46px;overflow:visible}
-.cx-spark path{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cx-spark path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .cx-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cx-arc path{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
 
 /* ---------- pinned sequence (JS on, motion allowed) ---------- */
 .change.cx-on{padding-block:0}
-.cx-on .cx-intro{height:250vh;height:250svh;position:relative}
+.cx-on .cx-intro{height:220vh;height:220svh;position:relative}
 .cx-on .cx-pin{position:sticky;top:0;height:100vh;height:100svh;justify-content:center;padding-top:40px}
 .cx-on .cx-over,.cx-on .cx-tail{opacity:0;will-change:transform,opacity}
 
-.cx-on .cx-steps{max-width:none;margin:0;padding:0;height:400vh;height:400svh;position:relative}
+.cx-on .cx-steps{max-width:none;margin:0;padding:0;height:340vh;height:340svh;position:relative}
 .cx-on .cx-stage{display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .cx-on .cx-step{position:absolute;inset:0;min-height:0;border-radius:0;background:none;pointer-events:none}
 .cx-on .cx-step:not(:first-child) .cx-media{clip-path:inset(100% 0 0 0)}
@@ -52,42 +53,44 @@
 .cx-on .cx-text{left:calc(var(--pad) + 150px);bottom:clamp(40px,7vh,72px)}
 
 /* step copy and chips enter when their step becomes active */
-.cx-on .cx-text>*{opacity:0;translate:0 34px;transition:opacity .5s,translate .5s var(--ease)}
-.cx-on .is-active .cx-text>*{opacity:1;translate:0 0;transition:opacity .7s .15s,translate .9s var(--ease) .15s}
+.cx-on .cx-text>*{opacity:0;translate:0 34px;transition:opacity var(--t-out) var(--ease),translate var(--t-out) var(--ease)}
+.cx-on .is-active .cx-text>*{opacity:1;translate:0 0;transition:opacity var(--t-move) var(--ease) .15s,translate var(--t-move) var(--ease) .15s}
 .cx-on .is-active .cx-text h3{transition-delay:.24s}
-.cx-on .is-active .cx-text p:last-child{transition-delay:.34s}
-.cx-on .cx-chip{opacity:0;translate:0 26px;scale:.96;transition:opacity .4s,translate .4s,scale .4s}
-.cx-on .is-active .cx-chip{opacity:1;translate:0 0;scale:1;transition:opacity .7s calc(.35s + var(--c)*.14s),translate 1s var(--ease) calc(.35s + var(--c)*.14s),scale 1s var(--ease) calc(.35s + var(--c)*.14s)}
-.cx-on .cx-arc path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s}
-.cx-on .is-active .cx-arc path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease) .2s}
-.cx-on .cx-spark path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s}
-.cx-on .is-active .cx-spark path{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease) .7s}
+.cx-on .is-active .cx-text p:last-child{transition-delay:.33s}
+.cx-on .cx-chip{opacity:0;translate:0 26px;scale:.96;transition:opacity var(--t-out) var(--ease),translate var(--t-out) var(--ease),scale var(--t-out) var(--ease)}
+.cx-on .is-active .cx-chip{opacity:1;translate:0 0;scale:1;transition:opacity var(--t-move) var(--ease) calc(.35s + var(--c)*2*var(--t-gap)),translate var(--t-move) var(--ease) calc(.35s + var(--c)*2*var(--t-gap)),scale var(--t-move) var(--ease) calc(.35s + var(--c)*2*var(--t-gap))}
+.cx-on .cx-arc path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t-out) var(--ease)}
+.cx-on .is-active .cx-arc path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t-move) var(--ease) .2s}
+.cx-on .cx-spark path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t-out) var(--ease)}
+.cx-on .is-active .cx-spark path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t-move) var(--ease) .7s}
 
 /* step rail (left) and progress dashes (right) */
 .cx-on .cx-rail{display:flex;flex-direction:column;align-items:flex-start;gap:10px;position:absolute;left:var(--pad);bottom:clamp(40px,7vh,72px);z-index:3}
-.cx-rail button{position:relative;overflow:hidden;font:inherit;font-size:18px;font-weight:700;color:#d8dbd6;background:rgba(18,21,22,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .3s,color .3s,border-color .3s,padding .4s var(--ease)}
-.cx-rail button::before{content:"";position:absolute;inset:0;background:rgba(195,255,53,.16);transform-origin:left;transform:scaleX(var(--cx-p,0));opacity:0;transition:opacity .3s}
-.cx-rail button[aria-current="step"]{color:#fff;border-color:rgba(195,255,53,.6);padding:14px 22px}
+.cx-rail button{position:relative;overflow:hidden;font:inherit;font-size:18px;font-weight:700;color:#d8dbd6;background:rgba(18,21,22,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:999px;min-height:44px;padding:9px 16px;cursor:pointer;transition:background var(--t-ui),color var(--t-ui),border-color var(--t-ui),padding var(--t-ui) var(--ease)}
+.cx-rail button::before{content:"";position:absolute;inset:0;background:rgba(80,205,217,.16);transform-origin:left;transform:scaleX(var(--cx-p,0));opacity:0;transition:opacity var(--t-ui)}
+.cx-rail button[aria-current="step"]{color:#fff;border-color:rgba(80,205,217,.6);padding:14px 22px}
 .cx-rail button[aria-current="step"]::before{opacity:1}
-.cx-sl{display:none;font-weight:400;color:var(--lime)}
+.cx-sl{display:none;font-weight:400;color:var(--accent)}
 .cx-rail button[aria-current="step"] .cx-sl{display:inline}
 .cx-rail button:hover{border-color:rgba(255,255,255,.5)}
-.cx-rail button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.cx-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cx-on .cx-dashes{display:flex;flex-direction:column;align-items:flex-end;gap:14px;position:absolute;right:var(--pad);bottom:clamp(48px,8vh,84px);z-index:3}
-.cx-dashes i{display:block;width:14px;height:2px;background:rgba(255,255,255,.35);transition:width .5s var(--ease),background .5s}
-.cx-dashes i.on{width:30px;background:var(--lime)}
+.cx-dashes i{display:block;width:14px;height:2px;background:rgba(255,255,255,.35);transition:width var(--t-ui) var(--ease),background var(--t-ui)}
+.cx-dashes i.on{width:30px;background:var(--accent)}
 
 @media (max-width:900px){
   .cx-on .cx-text{left:var(--pad);right:var(--pad);bottom:clamp(36px,6vh,60px)}
   .cx-on .cx-rail{flex-direction:row;left:var(--pad);bottom:auto;top:96px}
   .cx-on .cx-dashes{display:none}
-  .cx-text h3{font-size:clamp(46px,13vw,72px)}
   .cx-card{min-width:0;padding:13px 16px}
   .cx-spark{width:120px;height:36px}
   .cx-chip[style*="--c:2"],.cx-chip[style*="--c:3"]{display:none}
   .cx-step .cx-chip{left:auto;right:var(--pad);top:calc(var(--y) * .45 + 140px)}
   .cx-step .cx-chip.cx-pill{right:auto;left:var(--pad)}
   .cx-step{min-height:620px}
-  .cx-media::after{background:linear-gradient(180deg,rgba(11,13,14,.96) 0%,rgba(11,13,14,.6) 14%,rgba(11,13,14,.18) 30%,rgba(11,13,14,0) 42%),linear-gradient(0deg,rgba(11,13,14,.95) 0%,rgba(11,13,14,.7) 34%,rgba(11,13,14,.1) 70%)}
 }
 @media (max-width:900px){.cx-step:not(:first-child) .cx-arc{display:none}}
+/* small phones: a long chip wraps instead of running off the screen */
+@media (max-width:430px){.cx-step .cx-chip.cx-pill{white-space:normal;border-radius:22px;max-width:calc(100% - 2*var(--pad))}}
+/* static layout is shorter: keep one chip per photo, so none sits on the headline */
+.change:not(.cx-on) .cx-pill{display:none}

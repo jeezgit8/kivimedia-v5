@@ -1,19 +1,18 @@
 "use strict";
-/* Kivi Media V4 — color study switch: "proposed" (default) or "original".
+/* Kivi Media V4 — font study switch: "original" (option 1) or "proposed" (option 2, default).
+   Both use the original Kivi Media colors; only the fonts change.
    The inline <head> script sets html[data-brand] before first paint; this file runs the buttons.
-   Link straight to a version with ?brand=original or ?brand=proposed. */
+   Link straight to an option with ?brand=original or ?brand=proposed. */
 (function () {
   const root = document.documentElement, box = document.querySelector(".brand-switch");
   if (!box) return;
-  const buttons = [...box.querySelectorAll("button")], meta = document.querySelector('meta[name="theme-color"]');
-  const proposedTheme = meta && meta.content;
+  const buttons = [...box.querySelectorAll("button")];
   const current = () => root.dataset.brand === "original" ? "original" : "proposed";
   let ticket = 0;
 
   function mark() {
     const b = current();
     buttons.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.set === b)));
-    if (meta) meta.content = b === "original" ? "#121419" : proposedTheme;
   }
 
   /* the original fonts load on demand; wait for them (1.5s at most) so the page changes in one step */
@@ -42,7 +41,6 @@
       const restore = scrollY > 4 ? place() : null;
       if (brand === "original") root.dataset.brand = "original"; else delete root.dataset.brand;
       if (restore) restore();
-      dispatchEvent(new Event("km-brand"));            // fx.js re-reads the section colors
       dispatchEvent(new Event("resize"));              // every scene re-measures
     }
     mark();
@@ -51,10 +49,11 @@
     if (u.searchParams.has("brand")) { u.searchParams.set("brand", brand); history.replaceState(history.state, "", u); }
   }
 
-  /* never cover a call to action or key text: shrink to the two swatches while the full switch would sit on one */
-  const avoid = [...document.querySelectorAll("main a.button, #footer a.button, .rs-title, .cx-text p:last-child, .ft-legal, .ft-bar span")];
+  /* never cover a call to action or key text: shrink to the two "Aa" samples
+     while the full switch would sit on one. On phones it is always small, so there it fades out instead */
+  const avoid = [...document.querySelectorAll("main a.button, #footer a.button, .rs-bar p, .cx-text p:last-child, .tc-after, .ev-copy .ev-desc, .hero-bottom, .vo-pause, .ft-legal, .ft-bar span")];
   let full = null, queued = false;
-  function measure() { box.classList.remove("is-compact"); full = box.getBoundingClientRect(); fit(); }
+  function measure() { box.classList.remove("is-compact", "is-away"); full = box.getBoundingClientRect(); fit(); }
   function fit() {
     queued = false;
     const hit = avoid.some(el => {
@@ -63,6 +62,7 @@
         && (!el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
     });
     box.classList.toggle("is-compact", hit);
+    box.classList.toggle("is-away", hit && (innerWidth <= 760 || innerHeight <= 500));
   }
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(fit); } };
 

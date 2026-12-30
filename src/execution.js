@@ -1,9 +1,9 @@
 "use strict";
 /* Kivi Media V4 — Execution at scale (#execution). Pairs with execution.css. Plain JS, no libraries.
    - Dust: the hero's warm/teal points continue here; they drift, rise with scroll, and stretch into
-     streaks when you scroll fast ("the world moves fast").
+     streaks when you scroll fast.
    - Column lines draw down as the section arrives.
-   - Headline: "moves fast." letters rush in from the right; the four process words sweep in one by one. */
+   - Headline: "300 days." letters rush in from the right; the four build words sweep in one by one. */
 (function () {
   const sec = document.getElementById("execution");
   if (!sec) return;
@@ -62,7 +62,7 @@
   }
   if (reduced) return;                                   // static final state stays
 
-  /* ---------- split "moves fast." into letters ---------- */
+  /* ---------- split "300 days." into letters ---------- */
   const word = fast.textContent;
   fast.setAttribute("aria-label", word);
   fast.textContent = "";

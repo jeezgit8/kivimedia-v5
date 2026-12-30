@@ -4,8 +4,6 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
   const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
-  const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
 
   /* ---------- decode (scramble) labels ---------- */
   const GLY = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
@@ -21,7 +19,7 @@
   }
   function runDecode(el) {
     const s = el._fx; if (!s || s.done) return; s.done = true;
-    const t = s.text, n = t.length, W = 7, dur = Math.min(1100, Math.max(520, n * 24)), t0 = performance.now();
+    const t = s.text, n = t.length, W = 7, dur = 900, t0 = performance.now();
     (function frame(now) {
       const p = clamp((now - t0) / dur), head = p * (n + W);
       let html = "";
@@ -89,7 +87,7 @@
   /* ---------- hero start (after the preloader, or right away) ---------- */
   function startHero() {
     root.classList.remove("fx-pre");
-    if (heroLabel) setTimeout(() => runDecode(heroLabel), 650);
+    if (heroLabel) setTimeout(() => runDecode(heroLabel), 300);
   }
 
   /* ---------- preloader: once per session ---------- */
@@ -99,7 +97,7 @@
     const nEl = pre.querySelector(".fx-pn"), bar = pre.querySelector(".fx-bar"), skip = pre.querySelector(".fx-skip");
     const t0 = performance.now(), R = { img: 0, page: 0 };
     let shown = 0, done = false;
-    const hero = new Image(); hero.onload = hero.onerror = () => { R.img = 1; }; hero.src = (document.querySelector('link[rel="preload"][as="image"]') || {}).href || "hm-atmosphere.webp";
+    const hero = new Image(); hero.onload = hero.onerror = () => { R.img = 1; }; hero.src = (document.querySelector('link[rel="preload"][as="image"]') || {}).href || "client-hero-jm.webp";
     if (document.readyState === "complete") R.page = 1; else addEventListener("load", () => { R.page = 1; }, { once: true });
     setTimeout(() => { R.img = R.page = 1; }, 6000);
     (function frame(now) {
@@ -141,24 +139,7 @@
     s.classList.add("fx-panel");
     panels.push({ el: s, prev, prevBg: a, wipe: s.id === "contact", last: "" });
   });
-  addEventListener("km-brand", () => panels.forEach(p => { p.prevBg = bgOf(p.prev); }));   // color study switch (brand.js)
-  /* scroll-lit text: characters (grouped in words, so lines still wrap) light up with scroll */
-  const lits = [...document.querySelectorAll("[data-lit]")].map(el => {
-    const text = el.textContent.trim(), chars = [];
-    el.textContent = "";
-    const sr = document.createElement("span"); sr.className = "fx-sr"; sr.textContent = text;
-    const vis = document.createElement("span"); vis.setAttribute("aria-hidden", "true");
-    text.split(/(\s+)/).forEach(w => {
-      if (!w) return;
-      if (/^\s+$/.test(w)) { vis.append(" "); return; }
-      const ws = document.createElement("span"); ws.className = "fx-lit-w";
-      [...w].forEach(c => { const s = document.createElement("span"); s.className = "fx-lit-c"; s.textContent = c; ws.append(s); chars.push({ s, o: -1 }); });
-      vis.append(ws);
-    });
-    el.append(sr, vis);
-    return { el, chars };
-  });
-  const heroEl = document.querySelector(".hero"), heroContent = document.querySelector(".hero-content"), heroFoot = document.querySelector(".hero-foot");
+  const heroEl = document.querySelector(".hero"), heroContent = document.querySelector(".hero-content");
   let queued = false;
   function sync() {
     queued = false;
@@ -168,11 +149,11 @@
       const top = p.el.getBoundingClientRect().top;
       let clip = "none";
       if (top < vh && top > -vh) {
-        const t = clamp((vh - top) / (vh * (p.wipe ? .85 : .95)));
+        const t = clamp((vh - top) / (vh * .9));
         if (t < 1) {
-          if (p.wipe) { const e = easeIO(t), rad = (1 - e) * (small ? 32 : 72); clip = "inset(" + ((1 - e) * 100).toFixed(2) + "% 0 0 0 round " + rad.toFixed(1) + "px " + rad.toFixed(1) + "px 0 0)"; }
+          if (p.wipe) { const e = kmSmooth(t), rad = (1 - e) * (small ? 32 : 72); clip = "inset(" + ((1 - e) * 100).toFixed(2) + "% 0 0 0 round " + rad.toFixed(1) + "px " + rad.toFixed(1) + "px 0 0)"; }
           else {
-            const e = 1 - (1 - t) * (1 - t), side = (1 - e) * (small ? 4 : 7), rad = (1 - e) * (small ? 32 : 72);
+            const e = kmSmooth(t), side = (1 - e) * (small ? 4 : 7), rad = (1 - e) * (small ? 32 : 72);
             clip = "inset(0 " + side.toFixed(2) + "% 0 " + side.toFixed(2) + "% round " + rad.toFixed(1) + "px " + rad.toFixed(1) + "px 0 0)";
           }
           bodyBg = p.prevBg;
@@ -181,23 +162,12 @@
       if (clip !== p.last) { p.el.style.clipPath = clip === "none" ? "" : clip; p.last = clip; }
     });
     document.body.style.backgroundColor = bodyBg;
-    // scroll-lit text: progress runs from "top at 80% of screen" to "bottom at 20%"
-    lits.forEach(L => {
-      const r = L.el.getBoundingClientRect();
-      if (r.bottom < -vh * .2 || r.top > vh) return;
-      const p = clamp((vh * .8 - r.top) / (r.height + vh * .6)), n = L.chars.length, W = 8, head = p * (n + W);
-      L.chars.forEach((c, i) => {
-        const o = Math.round((.2 + .8 * clamp((head - i) / W)) * 100) / 100;
-        if (o !== c.o) { c.s.style.opacity = o; c.o = o; }
-      });
-    });
     if (heroEl && !small) {
       const y = scrollY, h = heroEl.offsetHeight;
       if (y < h) {
         const k = clamp(y / (h * .85));
         heroContent.style.transform = "translate3d(0," + (-y * .22).toFixed(1) + "px,0)";
-        heroContent.style.opacity = (1 - easeOut(k) * .9).toFixed(3);
-        if (heroFoot) heroFoot.style.opacity = (1 - clamp(y / 220)).toFixed(3);
+        heroContent.style.opacity = (1 - kmSmooth(k) * .9).toFixed(3);
       }
     }
   }
@@ -211,7 +181,6 @@
   const name = c => { c.style.viewTransitionName = "fx-" + c.dataset.product; };
   if (grid && document.startViewTransition) {
     grid.querySelectorAll(".product-card").forEach(name);
-    new MutationObserver(() => grid.querySelectorAll(".product-card").forEach(name)).observe(grid, { childList: true });
     document.querySelectorAll(".filter").forEach(b => b.addEventListener("click", e => {
       if (b._fxPass) { b._fxPass = false; return; }
       e.stopImmediatePropagation();
